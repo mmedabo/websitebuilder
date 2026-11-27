@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'optikwave/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -33,7 +34,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: |
+            site/package-lock.json
+            optikwave/package-lock.json
       - run: npm ci
       # Read the site's path and URL from Pages, so a custom domain needs no code change.
       - id: pages
@@ -42,6 +45,15 @@ jobs:
         env:
           BASE: ${{ steps.pages.outputs.base_path }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      # The OptikWave concept lives under /optikwave/ on the same Pages site.
+      - name: Build the OptikWave concept into dist/optikwave
+        working-directory: optikwave
+        run: |
+          npm ci
+          npm run build
+          cp -r dist ../site/dist/optikwave
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}/optikwave/
       # The test jobs test this exact build.
       - uses: actions/upload-artifact@v4
         with:
@@ -87,8 +99,36 @@ jobs:
           path: site/playwright-report
           retention-days: 14
 
+  # The OptikWave concept, tested from the same build in the same five browsers.
+  test-optikwave:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, mobile-chrome, firefox, webkit, mobile-safari]
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    defaults:
+      run:
+        working-directory: optikwave
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: site-dist
+      - run: cp -r ../site-dist/optikwave dist
+      - name: Run the tests
+        run: npx playwright test --project=${{ matrix.project }}
+        env:
+          BASE: ${{ needs.build.outputs.base }}optikwave/
+
   deploy:
-    needs: [build, test]
+    needs: [build, test, test-optikwave]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

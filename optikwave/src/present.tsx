@@ -115,6 +115,34 @@ const slides: Slide[] = [
     ),
   },
   {
+    kicker: 'Datasheets',
+    title: 'One web datasheet per product',
+    body: (
+      <>
+        <p className="lead">Today the Datasheet page has one 25 MB PowerPoint file. The concept has ten web datasheets that print to a short A4 PDF (two or three pages).</p>
+        <ul className="deck-cols">
+          <li>
+            <strong>Same words as the source</strong>
+            <span>Every label and value is copied from the brochure or the product page, and each sheet names its source.</span>
+          </li>
+          <li>
+            <strong>Diagrams from the data</strong>
+            <span>Slot map and airflow for each chassis, port paths for each converter, reach per optic, and where the product sits in the link.</span>
+          </li>
+          <li>
+            <strong>Find, compare, search</strong>
+            <span>A chassis finder, a side-by-side compare that marks differences, and a search across every spec.</span>
+          </li>
+          <li>
+            <strong>Review notes</strong>
+            <span>Yellow tags mark values to confirm, for example the “AP-MC G101” model code on the MC-X101 page.</span>
+          </li>
+        </ul>
+        <a href={`${BASE}datasheet/`}>Open the datasheets</a>
+      </>
+    ),
+  },
+  {
     kicker: 'For sales',
     title: 'Every page ends in a conversation',
     body: (

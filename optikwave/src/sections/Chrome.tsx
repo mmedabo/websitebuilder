@@ -32,6 +32,7 @@ export function Nav() {
               {text}
             </a>
           ))}
+          <a href={`${BASE}datasheet/`}>Datasheets</a>
         </nav>
         <div className="nav-end">
           <span className="concept-tag" title="Design concept. Not the official OptikWave website.">
@@ -69,6 +70,8 @@ export function Footer() {
         <div>
           <h2 className="footer-h">This concept</h2>
           <p>
+            <a href={`${BASE}datasheet/`}>Datasheets</a>
+            <br />
             <a href={`${BASE}present/`}>Presentation</a>
             <br />
             <a href={`${BASE}audit/`}>Review of the current site</a>

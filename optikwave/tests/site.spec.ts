@@ -12,6 +12,7 @@ test.describe('pages load', () => {
     ['./', 'Global optical networking vendor'],
     ['present/', 'Show the light'],
     ['audit/', 'What a visitor sees on optikwave.com today'],
+    ['datasheet/', 'Every spec, on one page per product'],
   ]) {
     test(`${path} renders without errors`, async ({ page }) => {
       const errors = watchErrors(page)
@@ -31,7 +32,7 @@ test.describe('pages load', () => {
   })
 
   test('no sideways scroll', async ({ page }) => {
-    for (const path of ['./', 'present/', 'audit/']) {
+    for (const path of ['./', 'present/', 'audit/', 'datasheet/', 'datasheet/mc-x101/']) {
       await page.goto(path)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
     }
@@ -121,13 +122,13 @@ test.describe('capacity planner', () => {
 test.describe('presentation', () => {
   test('keys and buttons move between slides', async ({ page, isMobile }) => {
     await page.goto('present/')
-    await expect(page.locator('.deck-count')).toHaveText('1 / 8')
+    await expect(page.locator('.deck-count')).toHaveText('1 / 9')
     if (!isMobile) {
       await page.keyboard.press('ArrowRight')
-      await expect(page.locator('.deck-count')).toHaveText('2 / 8')
+      await expect(page.locator('.deck-count')).toHaveText('2 / 9')
       await expect(page).toHaveURL(/#2$/)
       await page.keyboard.press('End')
-      await expect(page.locator('.deck-count')).toHaveText('8 / 8')
+      await expect(page.locator('.deck-count')).toHaveText('9 / 9')
       await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()
     }
     await page.goto('present/#4')

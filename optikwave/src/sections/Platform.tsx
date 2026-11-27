@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
-import { boards, chassis, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
+import { BASE, boards, chassis, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
 
 export function Platform() {
   const [sel, setSel] = useState(0)
@@ -71,6 +71,9 @@ export function Platform() {
                     </div>
                   ))}
               </dl>
+              <a className="btn btn-small" href={`${BASE}datasheet/${c.id}/`}>
+                Open the {c.name} datasheet
+              </a>
             </div>
           </div>
         </div>
@@ -117,6 +120,9 @@ export function Boards() {
           ))}
         </ul>
         <p className="fine">Board list from the UTP brochure v1.3. Grid: ITU-T G.694.1.</p>
+        <a className="btn btn-ghost btn-small" href={`${BASE}datasheet/boards/`}>
+          Open the service boards datasheet
+        </a>
       </div>
     </section>
   )
@@ -159,6 +165,9 @@ export function Converters() {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
+              <a className="more" href={`${BASE}datasheet/${m.id}/`}>
+                {m.name} datasheet
+              </a>
             </li>
           ))}
         </ul>

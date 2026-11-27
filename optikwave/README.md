@@ -8,8 +8,10 @@ It is not the official OptikWave website. Every page has `noindex`.
 | Path | What it is |
 | --- | --- |
 | `/` | The concept site: 3D hero, the DWDM "follow one wavelength" journey, UTP series, boards, capacity planner, converters, solutions, partners, insights, contact |
-| `/present/` | An 8-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
+| `/present/` | A 9-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
 | `/audit/` | A review of the current optikwave.com: what a visitor sees, why it matters, and how the concept handles it |
+| `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
+| `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
 ## Run it
 
@@ -17,6 +19,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 npm ci
 npm run dev          # http://localhost:5173/
 npm run build        # dist/ ; set BASE=/sub/path/ to host under a sub-path
+                     # (scripts/sheet-pages.mjs then writes one folder per datasheet)
 npm test             # Playwright, against the build
 ```
 
@@ -41,6 +44,34 @@ All copies are in `../reference/optikwave/`.
 
 `src/content.ts` marks the source of each block. `src/audit-data.ts` names the page behind each finding.
 
+## Datasheets
+
+The current Datasheet page offers one 25 MB PowerPoint file. The concept turns the same data into web datasheets
+(`src/datasheets.ts`, `src/datasheet/`):
+
+- **Same words as the source.** Every label and value is copied from the brochure or the product page, typos included.
+  Where the source looks wrong, the value stays and gets a yellow review tag ("cable tag") with a note for the team, for
+  example "AP-MC G101" as the model code on the MC-X101 page, or "5 Walt". The review notes can be hidden before printing.
+- **Diagrams drawn from the data:** a front-view slot map and a top-view airflow for each chassis (dashed slots on the
+  UTP1200-5U depend on the power supply), port paths for each converter mode, line rate against grid slot for the boards,
+  a reach chart for the MC-X101 optics, and the product's place in the DWDM link.
+- **Print:** an A4 stylesheet. Every sheet prints to two or three pages, white, with its source and the contact line.
+- **Library:** a chassis finder (role, slots, airflow), a compare that marks the rows that differ, and a spec search that
+  treats every dash alike, so "-72" finds "–72".
+
+## Principles carried over from the II concept
+
+- Original wording and original product photos; new text only where the old site had none (headings, the DWDM explanations).
+- Diagrams and infographics drawn from the data instead of stock images.
+- No "AI template" look: no gradient text, no mono uppercase labels, no pill buttons, no blurred colour blobs.
+  Sections carry a numbered label over a full-width rule.
+- Devices from the trade: rack-unit hairlines (one every 44 px) behind the hero and the deck, and single-mode fibre
+  yellow (`--sm`) for section numbers, the active step and review tags.
+- Type scale `--fs-12` … `--fs-56` and fluid `--fs-display/h2/h3/lead/stat`; spacing on a 4 px grid, `--s4` … `--s56`.
+- Micro-interactions: a check mark draws when a link is copied, finder results slide in, buttons give press feedback.
+  All stop with reduced motion.
+- Tested in Playwright, with axe on every page type.
+
 ## Not invented
 
 - No prices, people, customers, certifications or delivery times.
@@ -60,4 +91,6 @@ All copies are in `../reference/optikwave/`.
 
 `tests/site.spec.ts` checks page load without errors, images, no sideways scroll, nav links, the journey stage tracking,
 the fibre-cut and weak-channel demos, chassis tabs, the board filter, four planner cases, the deck navigation, and the
-reduced-motion fallback. `tests/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on every page.
+reduced-motion fallback. `tests/datasheet.spec.ts` checks every datasheet address, the verbatim values and review flags,
+the diagrams, the print layout (white, at most three A4 pages), copy link, the finder, the compare and the search.
+`tests/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on every page type.

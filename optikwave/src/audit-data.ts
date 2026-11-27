@@ -76,7 +76,7 @@ export const findings: Finding[] = [
     url: `${SITE}/datasheet/`,
     seen: 'The page offers one file: the UTP brochure as a 25 MB PowerPoint file.',
     impact: 'A large PPTX is slow to open on a phone and hard to forward. Engineers expect a PDF datasheet per product.',
-    concept: 'The brochure data is on the page itself. A PDF per chassis and per board is on the content list for the team.',
+    concept: 'Ten web datasheets, one per chassis, one for the service boards and one per converter. Each prints to a short A4 PDF (two or three pages) and carries its source.',
   },
   {
     level: 'Polish',
@@ -102,7 +102,7 @@ export const strengths = [
 export const contentNeeds = [
   'Confirm the UTP1200 and UTP1800 figures taken from brochure v1.3.',
   'Models and specs for optical transceivers, Ethernet switches and the NMS.',
-  'A PDF datasheet per chassis and per board.',
+  'A decision on each review note in the web datasheets (model codes, units, typos).',
   'Office address and the WhatsApp number in digits only.',
   'Customer references or case studies the team can name in public.',
   'Approval of the DWDM explanations and the capacity-planner wording by engineering.',

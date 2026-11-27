@@ -54,8 +54,8 @@ test.describe('home page', () => {
   test('the journey follows the step on screen', async ({ page }) => {
     await page.goto('./')
     for (const [id, n] of [['transponder', 1], ['roadm', 5], ['receive', 7]] as const) {
-      await page.locator(`#step-${id}`).scrollIntoViewIfNeeded()
-      await page.locator(`#step-${id}`).evaluate((el) => el.scrollIntoView({ block: 'end' }))
+      // The step in the middle band of the screen is the active one.
+      await page.locator(`#step-${id}`).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
       await expect(page.locator(`#step-${id}`)).toHaveClass(/is-active/)
       await expect(page.locator('.journey-dots li').nth(n)).toHaveClass(/is-on/)
     }

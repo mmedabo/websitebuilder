@@ -1472,10 +1472,11 @@ main > section:not(.hero) .eyebrow::before {
   margin-inline: auto;
   animation: slide-in 0.45s var(--ease);
 }
+/* Vertical, so the entering slide never widens the page on phones. */
 @keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateY(12px);
   }
 }
 .deck-title {

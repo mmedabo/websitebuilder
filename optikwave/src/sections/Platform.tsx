@@ -1,3 +1,4 @@
+import Backdrop from '../components/Backdrop'
 import { useState, type KeyboardEvent } from 'react'
 import { BASE, boards, chassis, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
 
@@ -24,6 +25,7 @@ export function Platform() {
   ]
   return (
     <section id="platform" className="section platform">
+      <Backdrop kind="fibres" />
       <div className="wrap">
         <p className="eyebrow">Universal Transport Platform</p>
         <h2 className="h2">UTP series: optical and electrical boards in one chassis</h2>
@@ -103,6 +105,7 @@ export function Boards() {
   const list = boards.filter((b) => layer === 'All' || b.layer === layer)
   return (
     <section id="boards" className="section boards">
+      <Backdrop kind="constellation" />
       <div className="wrap">
         <p className="eyebrow">Service boards</p>
         <h2 className="h2">Pick the boards, build the node</h2>
@@ -149,6 +152,7 @@ function BoardCard({ b }: { b: Board }) {
 export function Converters() {
   return (
     <section id="converters" className="section converters">
+      <Backdrop kind="rays" />
       <div className="wrap">
         <p className="eyebrow">Media converters</p>
         <h2 className="h2">Copper to fibre, grey to colour</h2>

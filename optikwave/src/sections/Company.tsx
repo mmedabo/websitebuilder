@@ -1,8 +1,10 @@
+import Backdrop from '../components/Backdrop'
 import { advantages, company, img, insights, notABroker, partner, solutions } from '../content'
 
 export function Solutions() {
   return (
     <section id="solutions" className="section solutions">
+      <Backdrop kind="prism" />
       <div className="wrap">
         <p className="eyebrow">Solutions</p>
         <h2 className="h2">From the data center to the last mile</h2>
@@ -36,6 +38,7 @@ export function Solutions() {
 export function Why() {
   return (
     <section id="why" className="section why">
+      <Backdrop kind="rings" />
       <div className="wrap">
         <p className="eyebrow">Why OptikWave</p>
         <h2 className="h2">{company.founded}. Built to deliver, not to broker.</h2>
@@ -66,6 +69,7 @@ export function Why() {
 export function Partners() {
   return (
     <section id="partners" className="section partners">
+      <Backdrop kind="fringes" />
       <div className="wrap">
         <p className="eyebrow">Partner program</p>
         <h2 className="h2">Sell open optical transport with us</h2>
@@ -129,6 +133,7 @@ export function Insights() {
 export function Contact() {
   return (
     <section id="contact" className="section contact">
+      <Backdrop kind="converge" />
       <div className="wrap contact-card">
         <div>
           <p className="eyebrow">Contact</p>

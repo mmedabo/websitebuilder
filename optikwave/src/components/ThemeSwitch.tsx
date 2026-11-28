@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { applyTheme, THEMES, type Choice } from '../theme'
+import { applyFx, applyTheme, THEMES, type Choice } from '../theme'
 
 // Lets the team compare the background options on any page.
 export default function ThemeSwitch({ inline = false }: { inline?: boolean }) {
@@ -8,6 +8,7 @@ export default function ThemeSwitch({ inline = false }: { inline?: boolean }) {
     applyTheme(c)
     setChoice(c)
   }
+  const [fx, setFx] = useState(() => document.documentElement.dataset.fx !== 'off')
   const current = THEMES.find((t) => t.id === choice)!
   return (
     <div className={inline ? 'theme-switch is-inline' : 'theme-switch'} role="radiogroup" aria-label="Background option">
@@ -20,6 +21,17 @@ export default function ThemeSwitch({ inline = false }: { inline?: boolean }) {
       <span className="theme-name" aria-live="polite">
         {current.name}
       </span>
+      <button
+        className="fx-toggle"
+        aria-pressed={fx}
+        title="Moving light effects in the section backgrounds"
+        onClick={() => {
+          applyFx(!fx)
+          setFx(!fx)
+        }}
+      >
+        Effects {fx ? 'on' : 'off'}
+      </button>
     </div>
   )
 }

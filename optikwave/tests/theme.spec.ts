@@ -47,3 +47,27 @@ test.describe('background options', () => {
     expect(await page.locator('.journey-stage').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)')
   })
 })
+
+test.describe('section background effects', () => {
+  test('eight sections carry a quiet moving background', async ({ page }) => {
+    await page.goto('./')
+    await expect(page.locator('section .backdrop')).toHaveCount(8)
+    await expect(page.locator('#planner .backdrop')).toHaveAttribute('data-kind', 'spectrum')
+    // Content sits above the background.
+    const z = await page.locator('#planner > .wrap').evaluate((el) => getComputedStyle(el).zIndex)
+    expect(z).toBe('1')
+  })
+
+  test('Effects off hides them, and the choice is kept', async ({ page }) => {
+    await page.goto('./')
+    await page.getByRole('button', { name: /^Effects on$/ }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-fx', 'off')
+    await expect(page).toHaveURL(/[?&]fx=off/)
+    await expect(page.locator('#planner .backdrop')).toBeHidden()
+    await page.goto('audit/')
+    await expect(page.locator('html')).toHaveAttribute('data-fx', 'off')
+    await page.goto('./?fx=on')
+    await expect(page.locator('#planner .backdrop')).toBeAttached()
+    await expect(page.locator('html')).toHaveAttribute('data-fx', 'on')
+  })
+})

@@ -22,6 +22,13 @@
         var r = c === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'screens' : 'dark') : c
         document.documentElement.dataset.theme = r
         document.documentElement.dataset.themeChoice = c
+        var fx = 'on'
+        try {
+          var qf = new URLSearchParams(location.search).get('fx')
+          fx = qf === 'off' || (qf !== 'on' && localStorage.getItem('ow-fx') === 'off') ? 'off' : 'on'
+          if (qf) localStorage.setItem('ow-fx', fx)
+        } catch (e) {}
+        document.documentElement.dataset.fx = fx
       })()
     </script>
   </head>

@@ -31,6 +31,20 @@ export function applyTheme(c: Choice) {
   history.replaceState(history.state, '', u)
 }
 
+// Section background effects on or off, kept like the background option (?fx=off).
+export function applyFx(on: boolean) {
+  document.documentElement.dataset.fx = on ? 'on' : 'off'
+  try {
+    localStorage.setItem('ow-fx', on ? 'on' : 'off')
+  } catch {
+    // Private mode: the choice lasts for this page only.
+  }
+  const u = new URL(location.href)
+  if (on) u.searchParams.delete('fx')
+  else u.searchParams.set('fx', 'off')
+  history.replaceState(history.state, '', u)
+}
+
 // The resolved option, updated when the switch or the device setting changes.
 export function useTheme(): Resolved {
   const read = () => (document.documentElement.dataset.theme as Resolved) || 'dark'

@@ -76,6 +76,25 @@ Tabs pick a concept and stop the turn; Pause and Play control it. `?hero=1`, `2`
 motion the concepts do not turn and each shows a still frame. The hero ideas page shows the three concepts above
 the ten tiles.
 
+## Section background effects
+
+Eight sections carry a quiet moving background built from the hero ideas (`src/ambient.ts`,
+`src/components/Backdrop.tsx`). Each drawing stays on screen while its section scrolls past and keeps to the edges.
+
+| Section | Effect | From idea |
+| --- | --- | --- |
+| UTP series | Fibres with light pulses | 03 |
+| Service boards | 16QAM constellation on the right edge | 07 |
+| Capacity planner | Spectrum line along the bottom | 08 |
+| Media converters | Rays bouncing in a band, as in the core | 02 |
+| Solutions | Prism fan from the top-right corner | 04 |
+| Why OptikWave | Fibre layer rings from the bottom-right corner | 01, 10 |
+| Partners | Interference fringes from the right edge | 05 |
+| Contact | Fibres meeting in a MUX | 03 |
+
+On the light options they draw in ink (solid, faint, deeper colours). "Effects on / off" in the switch hides them;
+`?fx=off` opens the site without them. Reduced motion shows still frames.
+
 ## Background options
 
 Every page has a "Background" switch (bottom left; in the deck's header). The choice is kept in the address

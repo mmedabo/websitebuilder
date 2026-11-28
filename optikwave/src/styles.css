@@ -523,14 +523,17 @@ main > section:not(.hero) .eyebrow::before {
 .step {
   border-left: 2px solid var(--line);
   padding: 4px 0 4px var(--s24);
-  transition:
-    border-color 0.3s,
-    opacity 0.3s;
+  transition: border-color 0.3s;
+}
+/* Inactive steps dim their text; the demo buttons keep full contrast. */
+.step > :not(.demo) {
+  transition: opacity 0.3s;
+}
+.step:not(.is-active) > :not(.demo) {
   opacity: 0.7;
 }
 .step.is-active {
   border-color: var(--sm);
-  opacity: 1;
 }
 .step-no {
   font: 600 var(--fs-12) / 1 var(--f-mono);
@@ -2692,9 +2695,9 @@ main > section:not(.hero) .eyebrow::before {
   margin-left: auto;
   margin-right: var(--s12);
 }
-/* Light options: dim inactive steps less, so their buttons keep their contrast. */
-:root[data-theme='screens'] .step,
-:root[data-theme='ink'] .step {
+/* Light options: dim inactive steps less. */
+:root[data-theme='screens'] .step:not(.is-active) > :not(.demo),
+:root[data-theme='ink'] .step:not(.is-active) > :not(.demo) {
   opacity: 0.85;
 }
 .filter button[aria-pressed='true'] .count {
@@ -2902,5 +2905,42 @@ main > section:not(.hero) .eyebrow::before {
 @media (max-width: 1000px) {
   .concept-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Section backgrounds ------------------------------------------------------ */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.9;
+}
+/* The drawing stays on screen while its section scrolls past, so tall sections show it too. */
+.backdrop-canvas {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+}
+.section > :not(.backdrop) {
+  position: relative;
+  z-index: 1;
+}
+:root[data-fx='off'] .backdrop {
+  display: none;
+}
+.theme-switch .fx-toggle {
+  border-color: var(--line-2);
+  margin-left: var(--s4);
+}
+.theme-switch .fx-toggle[aria-pressed='true'] {
+  border-color: var(--sm-text);
+}
+@media (max-width: 700px) {
+  .theme-switch > span:first-child {
+    display: none;
   }
 }

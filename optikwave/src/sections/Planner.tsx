@@ -1,3 +1,4 @@
+import Backdrop from '../components/Backdrop'
 import { useState } from 'react'
 import { BAND_GHZ, formatCapacity, muxes, plan, rates } from '../content'
 import { CHANNELS } from '../channels'
@@ -10,6 +11,7 @@ export default function Planner() {
   const per = p.rate.gridGHz / 50
   return (
     <section id="planner" className="section planner">
+      <Backdrop kind="spectrum" />
       <div className="wrap planner-grid">
         <div>
           <p className="eyebrow">Capacity planner</p>

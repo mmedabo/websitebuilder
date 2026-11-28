@@ -1,12 +1,14 @@
 import * as THREE from 'three'
 
 
-// Soft additive dots: one point per light pulse.
-export function glowMaterial(size: number) {
+// Soft additive dots: one point per light pulse. With `ink`, solid dots with a soft
+// edge in normal blending, for a light background.
+export function glowMaterial(size: number, ink = false) {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: ink ? THREE.NormalBlending : THREE.AdditiveBlending,
+    defines: ink ? { INK: '' } : {},
     uniforms: { uSize: { value: size }, uScale: { value: 400 } },
     vertexShader: /* glsl */ `
       attribute vec3 aColor;
@@ -24,10 +26,15 @@ export function glowMaterial(size: number) {
       varying vec3 vColor;
       void main() {
         float r = length(gl_PointCoord - 0.5) * 2.0;
-        float a = smoothstep(1.0, 0.0, r);
-        a *= a;
-        float core = smoothstep(0.3, 0.0, r);
-        gl_FragColor = vec4(vColor * a + vec3(core * 0.7), a);
+        #ifdef INK
+          float a = smoothstep(0.55, 0.35, r);
+          gl_FragColor = vec4(vColor, a);
+        #else
+          float a = smoothstep(1.0, 0.0, r);
+          a *= a;
+          float core = smoothstep(0.3, 0.0, r);
+          gl_FragColor = vec4(vColor * a + vec3(core * 0.7), a);
+        #endif
       }`,
   })
 }

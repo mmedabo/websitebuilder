@@ -12,6 +12,20 @@
   --accent-2: #7dd3fc;
   --warn: #ff4d6d;
   --plate: #fff;
+  --sm-text: #ffd60a; /* yellow used as text */
+  --on-accent: #04101f; /* text on accent buttons */
+  --accent-hover: #a5e3ff;
+  --scrim: 5 7 13; /* page colour as RGB channels, for fades */
+  --soon: #ffb27a;
+  /* Channel colours for flat drawings (SVG, CSS). Bright on dark. */
+  --ch0: #ff4d6d;
+  --ch1: #ff8a3d;
+  --ch2: #ffd23f;
+  --ch3: #5be37d;
+  --ch4: #2fd6e8;
+  --ch5: #4c8dff;
+  --ch6: #8f6bff;
+  --ch7: #f062ff;
 
   --f-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --f-body: 'Inter Variable', system-ui, sans-serif;
@@ -159,7 +173,7 @@ main {
 main > section:not(.hero) .eyebrow::before {
   counter-increment: sec;
   content: counter(sec, decimal-leading-zero);
-  color: var(--sm);
+  color: var(--sm-text);
   font-family: var(--f-mono);
 }
 .hero .eyebrow {
@@ -197,7 +211,7 @@ main > section:not(.hero) .eyebrow::before {
   border-radius: 4px;
   border: 1px solid transparent;
   background: var(--accent-2);
-  color: #04101f;
+  color: var(--on-accent);
   font: 600 var(--fs-14) / 1 var(--f-body);
   text-decoration: none;
   cursor: pointer;
@@ -206,8 +220,8 @@ main > section:not(.hero) .eyebrow::before {
     box-shadow 0.2s var(--ease);
 }
 .btn:hover {
-  color: #04101f;
-  background: #a5e3ff;
+  color: var(--on-accent);
+  background: var(--accent-hover);
 }
 .btn:active {
   transform: scale(0.97);
@@ -242,7 +256,7 @@ main > section:not(.hero) .eyebrow::before {
   border-bottom: 1px solid transparent;
 }
 .nav.is-scrolled {
-  background: rgb(5 7 13 / 0.82);
+  background: rgb(var(--scrim) / 0.82);
   backdrop-filter: blur(12px);
   border-color: var(--line);
 }
@@ -283,8 +297,8 @@ main > section:not(.hero) .eyebrow::before {
 }
 .concept-tag {
   font: 600 var(--fs-12) / 1 var(--f-body);
-  border: 1px dashed var(--sm);
-  color: var(--sm);
+  border: 1px dashed var(--sm-text);
+  color: var(--sm-text);
   padding: var(--s6) var(--s8);
   border-radius: 2px;
 }
@@ -344,7 +358,7 @@ main > section:not(.hero) .eyebrow::before {
     right: 0;
     flex-direction: column;
     gap: 0;
-    background: rgb(5 7 13 / 0.97);
+    background: rgb(var(--scrim) / 0.97);
     border-bottom: 1px solid var(--line);
     padding: var(--s8) 16px var(--s16);
   }
@@ -393,7 +407,7 @@ main > section:not(.hero) .eyebrow::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(5 7 13 / 0.92) 0%, rgb(5 7 13 / 0.75) 38%, transparent 62%);
+  background: linear-gradient(90deg, rgb(var(--scrim) / 0.92) 0%, rgb(var(--scrim) / 0.75) 38%, transparent 62%);
 }
 .hero-title {
   font-size: var(--fs-display);
@@ -441,10 +455,10 @@ main > section:not(.hero) .eyebrow::before {
     justify-content: flex-end;
   }
   .hero::after {
-    background: linear-gradient(transparent 25%, rgb(5 7 13 / 0.9) 60%);
+    background: linear-gradient(transparent 25%, rgb(var(--scrim) / 0.9) 60%);
   }
   .hero-inner {
-    background: linear-gradient(transparent, rgb(5 7 13 / 0.85) 18%);
+    background: linear-gradient(transparent, rgb(var(--scrim) / 0.85) 18%);
     padding-top: var(--s32);
   }
   .proof {
@@ -520,7 +534,7 @@ main > section:not(.hero) .eyebrow::before {
 }
 .step-no {
   font: 600 var(--fs-12) / 1 var(--f-mono);
-  color: var(--sm);
+  color: var(--sm-text);
   display: block;
   margin-bottom: var(--s8);
 }
@@ -818,7 +832,7 @@ main > section:not(.hero) .eyebrow::before {
   align-items: center;
 }
 .filter button[aria-pressed='true'] {
-  color: #04101f;
+  color: var(--on-accent);
   background: var(--accent-2);
   border-color: var(--accent-2);
 }
@@ -887,7 +901,7 @@ main > section:not(.hero) .eyebrow::before {
 }
 .chips .chip-soon {
   background: rgb(255 138 61 / 0.15);
-  color: #ffb27a;
+  color: var(--soon);
 }
 .chips .chips-label {
   background: none;
@@ -2424,7 +2438,7 @@ main > section:not(.hero) .eyebrow::before {
 }
 .lab-no {
   font-family: var(--f-mono);
-  color: var(--sm);
+  color: var(--sm-text);
 }
 .lab-line {
   color: var(--muted);
@@ -2432,7 +2446,7 @@ main > section:not(.hero) .eyebrow::before {
 }
 .chips .chip-mix {
   background: rgb(255 214 10 / 0.14);
-  color: var(--sm);
+  color: var(--sm-text);
 }
 .lab-dialog {
   width: min(96vw, 1320px);
@@ -2462,5 +2476,257 @@ main > section:not(.hero) .eyebrow::before {
 @media (max-width: 800px) {
   .lab-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* Background options ------------------------------------------------------
+   data-theme on <html>: dark (default) | screens (A) | ink (B) | dive (C).
+   "Auto" (D) resolves to screens or dark from the device setting. */
+:root[data-theme='screens'],
+:root[data-theme='ink'],
+:root[data-theme='dive'] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --bg-2: #eef1f5;
+  --panel: #ffffff;
+  --panel-2: #e8eef7;
+  --line: #dde2ea;
+  --line-2: #b8c1cf;
+  --text: #0d1626;
+  --muted: #4a5872;
+  --accent: #1d4ed8;
+  --accent-2: #1d4ed8;
+  --accent-hover: #1e40af;
+  --warn: #e11d48;
+  --sm-text: #6b4f00;
+  --on-accent: #ffffff;
+  --scrim: 247 248 250;
+  --soon: #9a3412;
+  /* Deeper channel colours that read on white. */
+  --ch0: #e11d48;
+  --ch1: #ea580c;
+  --ch2: #ca8a04;
+  --ch3: #16a34a;
+  --ch4: #0891b2;
+  --ch5: #2563eb;
+  --ch6: #7c3aed;
+  --ch7: #c026d3;
+}
+:root[data-theme='screens'] .btn-ghost:hover,
+:root[data-theme='ink'] .btn-ghost:hover,
+:root[data-theme='dive'] .btn-ghost:hover {
+  color: var(--text);
+}
+:root[data-theme='screens'] .sheet,
+:root[data-theme='ink'] .sheet,
+:root[data-theme='dive'] .sheet {
+  box-shadow: 0 1px 2px rgb(13 22 38 / 0.08), 0 16px 40px rgb(13 22 38 / 0.1);
+}
+/* The paper datasheet uses the deep channel colours in every option. */
+.sheet {
+  --ch0: #e11d48;
+  --ch1: #ea580c;
+  --ch2: #ca8a04;
+  --ch3: #16a34a;
+  --ch4: #0891b2;
+  --ch5: #2563eb;
+  --ch6: #7c3aed;
+  --ch7: #c026d3;
+}
+
+/* Instrument screens: dark panels inside a light page (A, C), and the whole
+   walk-through section in C. They bring back the dark tokens. */
+:root[data-theme='screens'] .screen,
+:root[data-theme='dive'] .screen,
+:root[data-theme='dive'] .journey {
+  color-scheme: dark;
+  --bg: #05070d;
+  --bg-2: #08101f;
+  --panel: #0c1527;
+  --panel-2: #111d34;
+  --line: rgb(148 180 230 / 0.14);
+  --line-2: rgb(148 180 230 / 0.28);
+  --text: #e8eef8;
+  --muted: #9aabc6;
+  --accent: #5aa9ff;
+  --accent-2: #7dd3fc;
+  --accent-hover: #a5e3ff;
+  --warn: #ff4d6d;
+  --sm-text: #ffd60a;
+  --on-accent: #04101f;
+  --scrim: 5 7 13;
+  --ch0: #ff4d6d;
+  --ch1: #ff8a3d;
+  --ch2: #ffd23f;
+  --ch3: #5be37d;
+  --ch4: #2fd6e8;
+  --ch5: #4c8dff;
+  --ch6: #8f6bff;
+  --ch7: #f062ff;
+  color: var(--text);
+}
+
+/* Hero, options A and C: the light streams sit in a framed dark screen on the right. */
+.hero-screen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+:root[data-theme='screens'] .hero-screen,
+:root[data-theme='dive'] .hero-screen {
+  inset: calc(var(--nav-h) + var(--s24)) max(16px, calc((100vw - 1200px) / 2)) 190px 54%;
+  background: #05070d;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(13 22 38 / 0.1), 0 24px 60px rgb(13 22 38 / 0.18);
+}
+:root[data-theme='screens'] .hero-screen::after,
+:root[data-theme='dive'] .hero-screen::after {
+  /* Rack-unit hairlines and a small screen label, like an instrument display. */
+  content: 'C-band · 191.3–196.1 THz';
+  position: absolute;
+  left: var(--s16);
+  bottom: var(--s12);
+  font: 500 var(--fs-12) var(--f-mono);
+  color: #9aabc6;
+}
+:root[data-theme='screens'] .hero::after,
+:root[data-theme='dive'] .hero::after {
+  display: none;
+}
+/* The logo files are white; on light backgrounds draw them in ink. */
+:root[data-theme='screens'] :is(.brand, .footer-grid) img,
+:root[data-theme='ink'] :is(.brand, .footer-grid) img,
+:root[data-theme='dive'] :is(.brand, .footer-grid) img {
+  filter: brightness(0.14);
+}
+:root[data-theme='screens'] .hero-inner,
+:root[data-theme='dive'] .hero-inner {
+  padding-right: 48%;
+}
+:root[data-theme='screens'] .hero-title,
+:root[data-theme='dive'] .hero-title {
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+}
+@media (max-width: 900px) {
+  :root[data-theme='screens'] .hero,
+  :root[data-theme='dive'] .hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--nav-h) + 36svh + var(--s24));
+  }
+  :root[data-theme='screens'] .hero-screen,
+  :root[data-theme='dive'] .hero-screen {
+    inset: calc(var(--nav-h) + var(--s12)) 16px auto 16px;
+    height: 36svh;
+  }
+  :root[data-theme='screens'] .hero-inner,
+  :root[data-theme='dive'] .hero-inner {
+    padding-right: 0;
+    background: none;
+    padding-top: 0;
+  }
+}
+
+/* Option C: the walk-through fades to dark, like entering the fibre, then back to light. */
+:root[data-theme='dive'] .journey {
+  background:
+    linear-gradient(#f7f8fa, #05070d 14rem, #05070d calc(100% - 14rem), #f7f8fa);
+}
+:root[data-theme='dive'] .journey > .wrap:first-child {
+  padding-top: 8rem;
+}
+
+/* Option B: everything light; the 3D scenes draw in ink (see the scenes). */
+:root[data-theme='ink'] .journey-stage {
+  background:
+    linear-gradient(rgb(13 22 38 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(13 22 38 / 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--panel);
+}
+
+/* The background switch. */
+.theme-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  padding: var(--s6) var(--s8);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: rgb(var(--scrim) / 0.92);
+  backdrop-filter: blur(8px);
+  font-size: var(--fs-12);
+  color: var(--muted);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+.theme-switch > span {
+  padding: 0 var(--s4);
+}
+.theme-switch button {
+  font: 600 var(--fs-12) / 1 var(--f-body);
+  padding: var(--s6) var(--s8);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-switch button[aria-checked='true'] {
+  background: var(--sm);
+  color: #1a1400;
+}
+.theme-switch button:hover {
+  border-color: var(--line-2);
+}
+.theme-name {
+  min-width: 11.5rem;
+}
+.theme-switch.is-inline {
+  position: static;
+  box-shadow: none;
+  margin-left: auto;
+  margin-right: var(--s12);
+}
+/* Light options: dim inactive steps less, so their buttons keep their contrast. */
+:root[data-theme='screens'] .step,
+:root[data-theme='ink'] .step {
+  opacity: 0.85;
+}
+.filter button[aria-pressed='true'] .count {
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  body {
+    padding-bottom: 56px;
+  }
+  .theme-switch.is-inline {
+    margin: 0;
+  }
+  .deck-head {
+    flex-wrap: wrap;
+    gap: var(--s8);
+  }
+  .theme-switch:not(.is-inline) {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: space-between;
+  }
+  .theme-switch.is-inline {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .theme-name {
+    display: none;
+  }
+}
+@media print {
+  .theme-switch {
+    display: none !important;
   }
 }

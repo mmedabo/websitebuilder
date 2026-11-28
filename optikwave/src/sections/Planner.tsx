@@ -55,7 +55,7 @@ export default function Planner() {
               const ch = Math.floor(i / per)
               const used = i % per === 0 && ch < p.channels
               const inUse = ch < p.channels
-              return <i key={i} className={inUse ? 'on' : ''} style={inUse ? { background: CHANNELS[ch % CHANNELS.length], opacity: used ? 1 : 0.55 } : undefined} />
+              return <i key={i} className={inUse ? 'on' : ''} style={inUse ? { background: `var(--ch${ch % CHANNELS.length})`, opacity: used ? 1 : 0.55 } : undefined} />
             })}
           </div>
           <p className="band-axis" aria-hidden="true">

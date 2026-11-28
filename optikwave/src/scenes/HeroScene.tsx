@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { CHANNELS } from '../channels'
 import { glowMaterial, pointScale, pointsGeometry } from './glow'
+import { GLOW, INK, PaletteCtx, usePalette } from './palette'
 
 const { damp } = THREE.MathUtils
 const PER_CHANNEL = 18
@@ -26,20 +27,21 @@ function channelCurve(i: number) {
 
 function Streams({ animate, pointer }: { animate: boolean; pointer: RefObject<{ x: number; y: number }> }) {
   const { camera, size, viewport } = useThree()
+  const pal = usePalette()
   const curves = useMemo(() => CHANNELS.map((_, i) => channelCurve(i)), [])
-  const material = useMemo(() => glowMaterial(0.55), [])
+  const material = useMemo(() => glowMaterial(pal.ink ? 0.24 : 0.55, pal.ink), [pal])
   const geometry = useMemo(() => pointsGeometry(CHANNELS.length * PER_CHANNEL), [])
   const lines = useMemo(
     () =>
       curves.map((c, i) => {
         const g = new THREE.BufferGeometry().setFromPoints(c.getPoints(160))
-        const m = new THREE.LineBasicMaterial({ color: CHANNELS[i], transparent: true, opacity: 0.22 })
+        const m = new THREE.LineBasicMaterial({ color: pal.channels[i], transparent: true, opacity: pal.lineOpacity })
         return new THREE.Line(g, m)
       }),
-    [curves],
+    [curves, pal],
   )
   const phases = useMemo(() => Array.from({ length: CHANNELS.length * PER_CHANNEL }, (_, k) => (k * 0.618034) % 1), [])
-  const colors = useMemo(() => CHANNELS.map((c) => new THREE.Color(c)), [])
+  const colors = useMemo(() => pal.channels.map((c) => new THREE.Color(c)), [pal])
   const time = useRef(3)
   const p = new THREE.Vector3()
   const look = useRef(new THREE.Vector3())
@@ -93,17 +95,18 @@ function Streams({ animate, pointer }: { animate: boolean; pointer: RefObject<{ 
       <points geometry={geometry} material={material} frustumCulled={false} />
       <mesh position={MUX} rotation={[0, Math.PI / 2, 0]}>
         <torusGeometry args={[0.55, 0.012, 8, 64]} />
-        <meshBasicMaterial color="#9ad8ff" transparent opacity={0.6} />
+        <meshBasicMaterial color={pal.ring} transparent opacity={0.6} />
       </mesh>
       <mesh position={MUX} rotation={[0, Math.PI / 2, 0]}>
         <torusGeometry args={[0.85, 0.006, 8, 64]} />
-        <meshBasicMaterial color="#9ad8ff" transparent opacity={0.25} />
+        <meshBasicMaterial color={pal.ring} transparent opacity={0.25} />
       </mesh>
     </group>
   )
 }
 
 function Dust() {
+  const pal = usePalette()
   const geometry = useMemo(() => {
     const n = 260
     const a = new Float32Array(n * 3)
@@ -118,12 +121,12 @@ function Dust() {
   }, [])
   return (
     <points geometry={geometry}>
-      <pointsMaterial color="#6d86b0" size={0.035} transparent opacity={0.55} sizeAttenuation />
+      <pointsMaterial color={pal.dust} size={0.035} transparent opacity={0.55} sizeAttenuation />
     </points>
   )
 }
 
-export default function HeroScene({ active, animate }: { active: boolean; animate: boolean }) {
+export default function HeroScene({ active, animate, ink = false }: { active: boolean; animate: boolean; ink?: boolean }) {
   const pointer = useRef({ x: 0, y: 0 })
   useEffect(() => {
     if (!animate) return
@@ -143,8 +146,10 @@ export default function HeroScene({ active, animate }: { active: boolean; animat
       frameloop={active && animate ? 'always' : 'demand'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
-      <Dust />
-      <Streams animate={animate} pointer={pointer} />
+      <PaletteCtx.Provider value={ink ? INK : GLOW}>
+        <Dust />
+        <Streams animate={animate} pointer={pointer} />
+      </PaletteCtx.Provider>
     </Canvas>
   )
 }

@@ -2,6 +2,7 @@ import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import './fonts'
 import './styles.css'
+import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, img } from './content'
 import { sheetById } from './datasheets'
 import Library from './datasheet/Library'
@@ -31,6 +32,7 @@ function Page() {
         </nav>
       </header>
       <main className="wrap ds-main">{sheet ? <Sheet sheet={sheet} /> : <Library />}</main>
+      <ThemeSwitch />
     </div>
   )
 }

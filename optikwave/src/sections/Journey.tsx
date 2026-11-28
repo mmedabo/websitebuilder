@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import LinkDiagram from '../components/LinkDiagram'
 import { img, journey } from '../content'
 import { useInView, useReducedMotion, webglSupported } from '../hooks'
+import { useTheme } from '../theme'
 import { CHANNELS } from '../channels'
 
 const JourneyScene = lazy(() => import('../scenes/JourneyScene'))
@@ -14,6 +15,7 @@ export default function Journey() {
   const [cut, setCut] = useState(false)
   const [weak, setWeak] = useState(false)
   const [ref, inView] = useInView<HTMLElement>('200px')
+  const ink = useTheme() === 'ink'
   const steps = useRef<(HTMLLIElement | null)[]>([])
 
   // The step in the middle of the screen drives the scene.
@@ -40,10 +42,10 @@ export default function Journey() {
         </p>
       </div>
       <div className="wrap journey-grid">
-        <div className="journey-stage">
+        <div className="journey-stage screen">
           {gl && !reduced ? (
             <Suspense fallback={<LinkDiagram stage={stage} cut={cut} title={title} />}>
-              <JourneyScene state={{ stage, cut, weak: weak ? WEAK : null }} active={inView} />
+              <JourneyScene key={ink ? 'ink' : 'glow'} state={{ stage, cut, weak: weak ? WEAK : null }} active={inView} ink={ink} />
             </Suspense>
           ) : (
             <LinkDiagram stage={stage} cut={cut} title={title} />
@@ -119,7 +121,7 @@ function Spectrum({ weak }: { weak: number | null }) {
       <line x1="0" y1="72" x2="240" y2="72" stroke="currentColor" opacity="0.3" />
       {CHANNELS.map((c, i) => {
         const h = weak === i ? 18 : 56
-        return <rect key={c} x={12 + i * 28} y={72 - h} width="16" height={h} rx="2" fill={c} className="spectrum-bar" />
+        return <rect key={c} x={12 + i * 28} y={72 - h} width="16" height={h} rx="2" style={{ fill: `var(--ch${i})` }} className="spectrum-bar" />
       })}
       <text x="0" y="10" className="ld-note">
         Power per channel

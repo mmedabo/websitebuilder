@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { company, proofPoints } from '../content'
 import { useInView, useReducedMotion, webglSupported } from '../hooks'
+import { useTheme } from '../theme'
 
 const HeroScene = lazy(() => import('../scenes/HeroScene'))
 
@@ -8,13 +9,16 @@ export default function Hero() {
   const [gl] = useState(webglSupported)
   const reduced = useReducedMotion()
   const [ref, inView] = useInView<HTMLElement>()
+  const theme = useTheme()
   return (
     <section id="top" className="hero" ref={ref}>
       <div className="hero-bg" aria-hidden="true" />
       {gl && (
-        <Suspense fallback={null}>
-          <HeroScene active={inView} animate={!reduced} />
-        </Suspense>
+        <div className="hero-screen screen" aria-hidden="true">
+          <Suspense fallback={null}>
+            <HeroScene key={theme === 'ink' ? 'ink' : 'glow'} active={inView} animate={!reduced} ink={theme === 'ink'} />
+          </Suspense>
+        </div>
       )}
       <div className="wrap hero-inner">
         <p className="eyebrow">Singapore · open optical transport</p>

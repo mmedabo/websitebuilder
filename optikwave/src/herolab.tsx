@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './fonts'
 import './styles.css'
+import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, img } from './content'
 import { useReducedMotion } from './hooks'
 import { SAMPLES, type Pointer, type Sample } from './herolab/samples'
@@ -112,6 +113,7 @@ function Lab() {
         </ol>
         <p className="fine">Sketches in Canvas 2D, to compare ideas. The real hero would be built in three.js like the current one.</p>
       </main>
+      <ThemeSwitch />
       <dialog ref={dlg} className="lab-dialog" aria-label={open?.title} onClose={() => setOpen(null)}>
         {open && (
           <>

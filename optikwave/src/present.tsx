@@ -4,6 +4,7 @@ import './fonts'
 import './styles.css'
 import { contentNeeds, findings } from './audit-data'
 import LinkDiagram from './components/LinkDiagram'
+import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, boards, chassis, company, formatCapacity, img, plan, proofPoints } from './content'
 import { useReducedMotion } from './hooks'
 
@@ -234,6 +235,7 @@ function Deck() {
           <img src={img('logo-mark')} alt="" width="30" height="30" />
           <img className="brand-word" src={img('logo-word')} alt="OptikWave concept home" width="112" height="15" />
         </a>
+        <ThemeSwitch inline />
         <span className="concept-tag">Concept</span>
       </header>
       <main className="slide" key={i} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>

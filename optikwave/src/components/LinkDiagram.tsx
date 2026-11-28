@@ -28,7 +28,7 @@ export default function LinkDiagram({ stage = -1, cut = false, title }: { stage?
       <title>{title}</title>
       {/* Coloured lanes from the transponders into the MUX, and out of the DEMUX. */}
       {CHANNELS.map((c, i) => (
-        <g key={c} stroke={c} strokeWidth="2" fill="none" opacity="0.9">
+        <g key={c} style={{ stroke: `var(--ch${i})` }} strokeWidth="2" fill="none" opacity="0.9">
           <path d={`M44 ${lane(i)} H90`} stroke="#9fb0c8" />
           <path d={`M136 ${lane(i)} L190 ${MID + (i - 3.5) * 2}`} />
           <path d={`M874 ${MID + (i - 3.5) * 2} L954 ${lane(i)}`} />
@@ -40,8 +40,8 @@ export default function LinkDiagram({ stage = -1, cut = false, title }: { stage?
       <path d={`M338 ${MID + 46} H562`} className={`ld-fibre is-standby ${cut ? 'is-live' : ''}`} />
       <path d={`M580 ${MID} H852`} className="ld-fibre" />
       {cut && <circle cx="380" cy={MID} r="7" className="ld-cut" />}
-      <path d={`M642 ${MID + 22} V${MID + 80} H700`} stroke={CHANNELS[2]} strokeWidth="2" fill="none" />
-      <path d={`M584 ${MID - 80} H642 V${MID - 22}`} stroke={CHANNELS[2]} strokeWidth="2" fill="none" />
+      <path d={`M642 ${MID + 22} V${MID + 80} H700`} style={{ stroke: 'var(--ch2)' }} strokeWidth="2" fill="none" />
+      <path d={`M584 ${MID - 80} H642 V${MID - 22}`} style={{ stroke: 'var(--ch2)' }} strokeWidth="2" fill="none" />
       <path d={`M740 ${MID - 46} V${MID}`} className="ld-tap" />
       {BOXES.map((b, i) => (
         <g key={i} className={`ld-box ${b.stage === stage ? 'is-active' : ''}`}>

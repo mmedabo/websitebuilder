@@ -60,6 +60,22 @@ The current Datasheet page offers one 25 MB PowerPoint file. The concept turns t
 - **Library:** a chassis finder (role, slots, airflow), a compare that marks the rows that differ, and a spec search that
   treats every dash alike, so "-72" finds "–72".
 
+## Background options
+
+Every page has a "Background" switch (bottom left; in the deck's header). The choice is kept in the address
+(`?theme=`) and in the browser, so a link opens the same option. Dark stays the default.
+
+| Option | `?theme=` | What it does |
+| --- | --- | --- |
+| Dark | `dark` | The original dark site |
+| A · Light, dark screens | `screens` | Light page; the light effects sit in dark "instrument screens" (the hero panel, the 3D walk-through) |
+| B · Light, ink drawing | `ink` | Everything light; the 3D scenes draw with solid dots and deeper colours instead of glow |
+| C · Light, dark in the fibre | `dive` | Light page with the hero screen; the walk-through section fades to dark and back |
+| D · Auto | `auto` | A on a light device setting, Dark on a dark one |
+
+Tokens: `--sm-text`, `--on-accent`, `--scrim` and `--ch0`…`--ch7` change per option; `.screen` brings the dark tokens
+back inside a light page. The scenes take an `ink` palette (`src/scenes/palette.ts`). Axe checks run on options A, B and C.
+
 ## Principles carried over from the II concept
 
 - Original wording and original product photos; new text only where the old site had none (headings, the DWDM explanations).

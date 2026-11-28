@@ -1,3 +1,4 @@
+import ThemeSwitch from './components/ThemeSwitch'
 import { useRevealAll } from './hooks'
 import { Footer, Nav } from './sections/Chrome'
 import { Contact, Insights, Partners, Solutions, Why } from './sections/Company'
@@ -28,6 +29,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ThemeSwitch />
     </>
   )
 }

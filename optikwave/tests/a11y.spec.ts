@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test'
 test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium only')
 test.use({ reducedMotion: 'reduce' })
 
-for (const path of ['./', 'present/', 'present/#3', 'audit/', 'datasheet/', 'datasheet/utp1800-2u/', 'datasheet/mc-x101/', 'datasheet/boards/', 'hero-lab/']) {
+for (const path of ['./', 'present/', 'present/#3', 'audit/', 'datasheet/', 'datasheet/utp1800-2u/', 'datasheet/mc-x101/', 'datasheet/boards/', 'hero-lab/', './?theme=screens', './?theme=ink', './?theme=dive', 'present/?theme=screens#5', 'datasheet/mc-x101/?theme=screens', 'audit/?theme=ink']) {
   test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
     await page.goto(path, { waitUntil: 'networkidle' })
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()

@@ -8,6 +8,22 @@
     <title>OptikWave · open optical transport (design concept)</title>
     <meta name="description" content="Design concept for the OptikWave website: open optical transport, explained by following one wavelength through a DWDM link." />
     <link rel="icon" type="image/webp" href="/img/logo-mark.webp" />
+    <script>
+      // Background option before first paint: ?theme= wins, then the saved choice, then dark.
+      ;(function () {
+        var ok = ['dark', 'screens', 'ink', 'dive', 'auto']
+        var c = 'dark'
+        try {
+          var q = new URLSearchParams(location.search).get('theme')
+          var s = localStorage.getItem('ow-theme')
+          c = ok.indexOf(q) >= 0 ? q : ok.indexOf(s) >= 0 ? s : 'dark'
+          if (q === c) localStorage.setItem('ow-theme', c)
+        } catch (e) {}
+        var r = c === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'screens' : 'dark') : c
+        document.documentElement.dataset.theme = r
+        document.documentElement.dataset.themeChoice = c
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './fonts'
 import './styles.css'
 import { contentNeeds, findings, strengths } from './audit-data'
+import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, img } from './content'
 
 const LEVELS = ['Fix first', 'Fix soon', 'Polish'] as const
@@ -71,6 +72,7 @@ function Audit() {
         </section>
         <p className="fine">Design concept for discussion. Copies of the reviewed pages are kept with the concept source.</p>
       </main>
+      <ThemeSwitch />
     </>
   )
 }

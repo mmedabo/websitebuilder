@@ -151,7 +151,7 @@ test.describe('fallbacks', () => {
 test.describe('hero ideas', () => {
   test('ten live samples, each opens large', async ({ page }) => {
     await page.goto('hero-lab/')
-    await expect(page.locator('.lab-tile canvas')).toHaveCount(10)
+    await expect(page.locator('.lab-grid .lab-tile canvas')).toHaveCount(10)
     // A sample draws something: the centre pixel area is not all background.
     const tile = page.locator('#idea-prism canvas')
     await tile.scrollIntoViewIfNeeded()

@@ -5,7 +5,9 @@ import './styles.css'
 import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, img } from './content'
 import { useReducedMotion } from './hooks'
+import { CONCEPTS } from './herolab/concepts'
 import { SAMPLES, type Pointer, type Sample } from './herolab/samples'
+import LiveCanvas from './components/LiveCanvas'
 
 // One live canvas. It runs only while on screen; with reduced motion it shows one still frame.
 function Live({ sample, big = false }: { sample: Sample; big?: boolean }) {
@@ -90,6 +92,29 @@ function Lab() {
           Each tile is a small live sketch of one idea. The final hero would combine the chosen ones in one 3D scene. Tiles marked “In the recommended
           mix” make up the proposal “From photon to petabit”.
         </p>
+        <h2 className="h3 lab-sub">Three concepts</h2>
+        <p className="lab-line">The ten ideas grouped into three stories. On the home page they take turns in the hero.</p>
+        <ol className="concept-grid">
+          {CONCEPTS.map((c) => (
+            <li key={c.id} id={`concept-${c.id}`} className="lab-tile">
+              <LiveCanvas make={c.make} label={`${c.title}: ${c.line}`} className="lab-canvas" />
+              <div className="lab-cap">
+                <p className="lab-title">
+                  <span className="lab-no">{c.no}</span>
+                  {c.title}
+                </p>
+                <p className="lab-line">{c.line}</p>
+                <p className="chips">
+                  <span>Ideas {c.ideas.map((n) => String(n).padStart(2, '0')).join(' + ')}</span>
+                </p>
+                <a className="btn btn-ghost btn-small" href={`${BASE}?hero=${c.no}`}>
+                  See it in the hero
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h2 className="h3 lab-sub">The ten ideas</h2>
         <ol className="lab-grid">
           {SAMPLES.map((s, i) => (
             <li key={s.id} id={`idea-${s.id}`} className="lab-tile">

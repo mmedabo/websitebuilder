@@ -29,7 +29,7 @@ function sprite(color: string) {
   sprites.set(color, s)
   return s
 }
-function glow(c: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, a = 1) {
+export function glow(c: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, a = 1) {
   c.globalAlpha = a
   c.drawImage(sprite(color), x - r, y - r, r * 2, r * 2)
   c.globalAlpha = 1
@@ -39,7 +39,14 @@ function clear(c: CanvasRenderingContext2D, w: number, h: number) {
   c.fillStyle = BG
   c.fillRect(0, 0, w, h)
 }
+// Inside a concept the sketches are larger and share the screen: labels stay small and
+// the one-line captions under each sketch are left out (the concept has its own).
+export const labels = { max: 99, captions: true }
+function caption(c: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, align: CanvasTextAlign = 'left') {
+  if (labels.captions) text(c, s, x, y, size, align)
+}
 function text(c: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, align: CanvasTextAlign = 'left', color = INK) {
+  size = Math.min(size, labels.max)
   c.globalCompositeOperation = 'source-over'
   c.fillStyle = color
   c.font = `500 ${size}px Inter, system-ui, sans-serif`
@@ -112,7 +119,7 @@ function fibreLayers(): Draw {
       c.stroke()
       text(c, L.name, x + 12, ly + 8, Math.max(10, h * 0.04))
     })
-    text(c, 'Not to scale', w - 8, h - 8, Math.max(9, h * 0.034), 'right')
+    caption(c, 'Not to scale', w - 8, h - 8, Math.max(9, h * 0.034), 'right')
   }
 }
 
@@ -182,7 +189,7 @@ function tir(): Draw {
     c.stroke()
     c.globalAlpha = 1
     text(c, 'Too steep: escapes', xs + 6, top - h * 0.12, Math.max(10, h * 0.04), 'left', '#ff8fa3')
-    text(c, 'Shallow rays bounce and stay in', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
+    caption(c, 'Shallow rays bounce and stay in', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
   }
 }
 
@@ -234,8 +241,8 @@ function wavesToPhotons(): Draw {
       c.stroke()
       glow(c, x, y, h * 0.045, col)
     }
-    text(c, 'Wave', 8, h - 10, Math.max(10, h * 0.04))
-    text(c, 'Photon', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
+    caption(c, 'Wave', 8, h - 10, Math.max(10, h * 0.04))
+    caption(c, 'Photon', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
   }
 }
 
@@ -301,7 +308,7 @@ function prism(): Draw {
     c.stroke()
     c.globalCompositeOperation = 'lighter'
     glow(c, A[0], A[1], h * 0.05, '#ffffff', 0.5 + 0.5 * Math.sin(t * 3))
-    text(c, 'One beam in, eight colours out (DEMUX, ROADM)', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
+    caption(c, 'One beam in, eight colours out (DEMUX, ROADM)', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
   }
 }
 
@@ -350,8 +357,8 @@ function interference(): Draw {
     c.globalCompositeOperation = 'lighter'
     glow(c, (s1[0] / GW) * w * 0.82, (s1[1] / GH) * h, h * 0.06, '#7dd3fc')
     glow(c, (s2[0] / GW) * w * 0.82, (s2[1] / GH) * h, h * 0.06, '#7dd3fc')
-    text(c, 'Fringes', w - 8, h * 0.08, Math.max(10, h * 0.04), 'right')
-    text(c, 'Two beams meet: light adds and cancels', 8, h - 10, Math.max(10, h * 0.04))
+    caption(c, 'Fringes', w - 8, h * 0.08, Math.max(10, h * 0.04), 'right')
+    caption(c, 'Two beams meet: light adds and cancels', 8, h - 10, Math.max(10, h * 0.04))
   }
 }
 
@@ -398,7 +405,7 @@ function flare(): Draw {
       c.arc(lerp(gx0, w * 0.85, k), lerp(cy, h * 0.25, k), h * (0.03 + i * 0.02), 0, TAU)
       c.stroke()
     })
-    text(c, 'Light slows in glass, flares at the surface', 8, h - 10, Math.max(10, h * 0.04))
+    caption(c, 'Light slows in glass, flares at the surface', 8, h - 10, Math.max(10, h * 0.04))
   }
 }
 
@@ -469,7 +476,7 @@ function qam(): Draw {
     c.stroke()
     const bits = gray[Math.floor(cur / 4)] + gray[cur % 4]
     text(c, `Symbol ${bits}`, x0, h * 0.75, Math.max(12, h * 0.06), 'left', '#ffd60a')
-    text(c, '16QAM: 4 bits per symbol, as on the 800G boards', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
+    caption(c, '16QAM: 4 bits per symbol, as on the 800G boards', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
   }
 }
 
@@ -585,7 +592,7 @@ function mirror(): Draw {
     c.strokeStyle = 'rgba(210,235,255,0.6)'
     c.strokeRect(gx - 3, cy - h * 0.08, 6, h * 0.16)
     text(c, 'DROP', lerp(mx, w * 0.9, 0.5) + 8, h * 0.08, Math.max(10, h * 0.045), 'left', '#ffd60a')
-    text(c, p.active ? 'Move the pointer up and down' : 'Point here to pick the colour to drop', 8, h - 10, Math.max(10, h * 0.04))
+    caption(c, p.active ? 'Move the pointer up and down' : 'Point here to pick the colour to drop', 8, h - 10, Math.max(10, h * 0.04))
   }
 }
 

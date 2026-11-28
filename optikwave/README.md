@@ -60,6 +60,22 @@ The current Datasheet page offers one 25 MB PowerPoint file. The concept turns t
 - **Library:** a chassis finder (role, slots, airflow), a compare that marks the rows that differ, and a spec search that
   treats every dash alike, so "-72" finds "–72".
 
+## Hero concepts
+
+The ten hero ideas are grouped into three concepts (`src/herolab/concepts.ts`). On the home page they take turns
+in a framed screen beside the headline, every 12 seconds, in every background option.
+
+| Concept | Ideas | Story |
+| --- | --- | --- |
+| 1 · Inside the fibre | 01 + 02 + 10 | The fibre's layers, light bouncing in the core, then a dive into the core |
+| 2 · Many colours, one fibre | 03 + 04 + 08 + 05 | Combine in the MUX, carry, split in the prism, measure on the spectrum line; fringes as texture |
+| 3 · Light that carries data | 07 + 09 + 06 | 16QAM symbols, a ROADM mirror the visitor steers, and glow |
+
+Tabs pick a concept and stop the turn; Pause and Play control it. `?hero=1`, `2` or `3` opens one concept;
+`?hero=3d` shows the original 3D hero ("Original 3D" button; "Show the three concepts" goes back). With reduced
+motion the concepts do not turn and each shows a still frame. The hero ideas page shows the three concepts above
+the ten tiles.
+
 ## Background options
 
 Every page has a "Background" switch (bottom left; in the deck's header). The choice is kept in the address

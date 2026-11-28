@@ -2539,7 +2539,8 @@ main > section:not(.hero) .eyebrow::before {
    walk-through section in C. They bring back the dark tokens. */
 :root[data-theme='screens'] .screen,
 :root[data-theme='dive'] .screen,
-:root[data-theme='dive'] .journey {
+:root[data-theme='dive'] .journey,
+:root[data-theme='ink'] .hero.has-concepts .screen {
   color-scheme: dark;
   --bg: #05070d;
   --bg-2: #08101f;
@@ -2728,5 +2729,178 @@ main > section:not(.hero) .eyebrow::before {
 @media print {
   .theme-switch {
     display: none !important;
+  }
+}
+
+/* Hero concepts ------------------------------------------------------------
+   The concepts play in a framed screen on the right in every background option. */
+.hero.has-concepts {
+  --screen-top: calc(var(--nav-h) + var(--s24));
+  --screen-right: max(16px, calc((100vw - 1200px) / 2));
+  --screen-bottom: 190px;
+  --screen-left: 52%;
+}
+.hero.has-concepts .hero-screen {
+  inset: var(--screen-top) var(--screen-right) var(--screen-bottom) var(--screen-left);
+  background: #05070d;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgb(148 180 230 / 0.2);
+}
+.hero.has-concepts .hero-screen::after {
+  content: none;
+}
+.hero.has-concepts::after {
+  display: none;
+}
+.hero.has-concepts .hero-inner {
+  padding-right: 50%;
+}
+.hero.has-concepts .hero-title {
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+}
+.concept-canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 92px);
+  animation: concept-in 0.6s var(--ease);
+}
+@keyframes concept-in {
+  from {
+    opacity: 0;
+  }
+}
+.hero-concepts {
+  position: absolute;
+  z-index: 1;
+  left: var(--screen-left);
+  right: var(--screen-right);
+  bottom: var(--screen-bottom);
+  height: 92px;
+  padding: var(--s8) var(--s12);
+  border-top: 1px solid rgb(148 180 230 / 0.2);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: var(--s6) var(--s12);
+}
+.concept-tabs {
+  display: flex;
+  gap: var(--s4);
+  min-width: 0;
+}
+.hero-concepts button {
+  position: relative;
+  font: 600 var(--fs-13) / 1 var(--f-body);
+  padding: var(--s8) var(--s12);
+  border: 1px solid rgb(148 180 230 / 0.25);
+  border-radius: 2px;
+  background: transparent;
+  color: #e8eef8;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hero-concepts button:hover {
+  border-color: #7dd3fc;
+}
+.concept-tabs button[aria-pressed='true'] {
+  background: #ffd60a;
+  border-color: #ffd60a;
+  color: #1a1400;
+}
+.concept-no {
+  font-family: var(--f-mono);
+  margin-right: var(--s6);
+}
+.concept-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #1a1400;
+  opacity: 0.45;
+  transform-origin: left;
+  animation: concept-progress linear forwards;
+}
+@keyframes concept-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+.concept-actions {
+  display: flex;
+  gap: var(--s4);
+}
+.concept-caption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-13);
+  color: #9aabc6;
+}
+.hero-back {
+  position: absolute;
+  right: max(16px, calc((100vw - 1200px) / 2));
+  top: calc(var(--nav-h) + var(--s12));
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  /* :root raises the weight above the per-option hero rules. */
+  :root .hero.has-concepts {
+    --screen-left: 16px;
+    --screen-right: 16px;
+    justify-content: flex-start;
+    padding-top: calc(var(--nav-h) + 44svh + var(--s24));
+  }
+  .hero.has-concepts .hero-screen {
+    inset: var(--screen-top) 16px auto 16px;
+    height: 44svh;
+  }
+  /* Phones: one compact row inside the screen; the caption stays in the tab titles. */
+  .hero-concepts {
+    top: calc(var(--screen-top) + 44svh - 52px);
+    bottom: auto;
+    height: 52px;
+    grid-template-columns: 1fr auto;
+    padding: var(--s8);
+  }
+  .concept-caption,
+  .concept-actions button:last-child {
+    display: none;
+  }
+  .hero-concepts button {
+    padding: var(--s8);
+    font-size: var(--fs-12);
+  }
+  .concept-canvas {
+    height: calc(100% - 52px);
+  }
+  .hero.has-concepts .hero-inner {
+    padding-right: 0;
+    padding-top: 0;
+    background: none;
+  }
+  .hero.has-concepts::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-progress {
+    display: none;
+  }
+}
+.lab-sub {
+  margin: var(--s48) 0 var(--s8);
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s24);
+  margin-top: var(--s24);
+}
+@media (max-width: 1000px) {
+  .concept-grid {
+    grid-template-columns: 1fr;
   }
 }

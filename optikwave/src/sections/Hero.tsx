@@ -13,13 +13,14 @@ export default function Hero() {
   return (
     <section id="top" className="hero" ref={ref}>
       <div className="hero-bg" aria-hidden="true" />
-      {gl && (
-        <div className="hero-screen screen" aria-hidden="true">
+      {/* The screen frame is there in every case (options A and C show it); the 3D scene needs WebGL. */}
+      <div className="hero-screen screen" aria-hidden="true">
+        {gl && (
           <Suspense fallback={null}>
             <HeroScene key={theme === 'ink' ? 'ink' : 'glow'} active={inView} animate={!reduced} ink={theme === 'ink'} />
           </Suspense>
-        </div>
-      )}
+        )}
+      </div>
       <div className="wrap hero-inner">
         <p className="eyebrow">Singapore · open optical transport</p>
         <h1 className="hero-title">

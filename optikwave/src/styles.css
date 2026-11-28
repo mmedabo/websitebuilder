@@ -2381,3 +2381,86 @@ main > section:not(.hero) .eyebrow::before {
     margin-top: 12pt;
   }
 }
+
+/* Hero ideas page */
+.lab {
+  padding-bottom: calc(var(--s48) * 2);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s24);
+  margin-top: var(--s40);
+}
+.lab-tile {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.lab-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #05070d;
+  cursor: crosshair;
+}
+.lab-canvas.is-big {
+  width: min(100%, 1280px);
+}
+.lab-cap {
+  padding: var(--s16);
+  display: grid;
+  gap: var(--s8);
+  justify-items: start;
+}
+.lab-cap p {
+  margin: 0;
+}
+.lab-title {
+  font: 600 var(--fs-18) / 1.3 var(--f-display);
+  display: flex;
+  gap: var(--s12);
+}
+.lab-no {
+  font-family: var(--f-mono);
+  color: var(--sm);
+}
+.lab-line {
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+.chips .chip-mix {
+  background: rgb(255 214 10 / 0.14);
+  color: var(--sm);
+}
+.lab-dialog {
+  width: min(96vw, 1320px);
+  max-height: 96vh;
+  padding: var(--s16);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+.lab-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+.lab-dialog-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s16);
+  margin-bottom: var(--s12);
+}
+.lab-dialog-bar p {
+  margin: 0;
+}
+.lab-dialog .lab-line {
+  margin: var(--s12) 0 0;
+}
+@media (max-width: 800px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}

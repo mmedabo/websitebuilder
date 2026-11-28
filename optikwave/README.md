@@ -10,6 +10,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/` | The concept site: 3D hero, the DWDM "follow one wavelength" journey, UTP series, boards, capacity planner, converters, solutions, partners, insights, contact |
 | `/present/` | A 9-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
 | `/audit/` | A review of the current optikwave.com: what a visitor sees, why it matters, and how the concept handles it |
+| `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 

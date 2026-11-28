@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 declare const process: { env: Record<string, string | undefined> }
 declare const __dirname: string
 
-// Pages: the concept site, the presentation, the audit of the current site and the datasheets.
+// Pages: the concept site, the presentation, the audit of the current site, the datasheets and the hero ideas.
 // BASE is '/' locally; a Pages workflow sets it to the hosting sub-path.
 export default defineConfig({
   base: process.env.BASE ?? '/',
@@ -17,6 +17,7 @@ export default defineConfig({
         present: `${__dirname}/present/index.html`,
         audit: `${__dirname}/audit/index.html`,
         datasheet: `${__dirname}/datasheet/index.html`,
+        herolab: `${__dirname}/hero-lab/index.html`,
       },
     },
   },

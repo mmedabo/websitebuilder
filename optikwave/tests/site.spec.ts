@@ -13,6 +13,7 @@ test.describe('pages load', () => {
     ['present/', 'Show the light'],
     ['audit/', 'What a visitor sees on optikwave.com today'],
     ['datasheet/', 'Every spec, on one page per product'],
+    ['hero-lab/', 'Ten ideas for the hero, side by side'],
   ]) {
     test(`${path} renders without errors`, async ({ page }) => {
       const errors = watchErrors(page)
@@ -32,7 +33,7 @@ test.describe('pages load', () => {
   })
 
   test('no sideways scroll', async ({ page }) => {
-    for (const path of ['./', 'present/', 'audit/', 'datasheet/', 'datasheet/mc-x101/']) {
+    for (const path of ['./', 'present/', 'audit/', 'datasheet/', 'datasheet/mc-x101/', 'hero-lab/']) {
       await page.goto(path)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
     }
@@ -144,5 +145,30 @@ test.describe('fallbacks', () => {
     await page.goto('./#journey')
     await expect(page.locator('.journey-stage .link-diagram')).toBeVisible()
     await expect(page.locator('.journey-canvas')).toHaveCount(0)
+  })
+})
+
+test.describe('hero ideas', () => {
+  test('ten live samples, each opens large', async ({ page }) => {
+    await page.goto('hero-lab/')
+    await expect(page.locator('.lab-tile canvas')).toHaveCount(10)
+    // A sample draws something: the centre pixel area is not all background.
+    const tile = page.locator('#idea-prism canvas')
+    await tile.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() =>
+        tile.evaluate((cv: HTMLCanvasElement) => {
+          const d = cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data
+          let lit = 0
+          for (let i = 0; i < d.length; i += 4 * 37) if (d[i] + d[i + 1] + d[i + 2] > 120) lit++
+          return lit
+        }),
+      )
+      .toBeGreaterThan(20)
+    await page.locator('#idea-dive button').click()
+    await expect(page.locator('dialog.lab-dialog')).toBeVisible()
+    await expect(page.locator('dialog .lab-title')).toHaveText('Dive into the fibre')
+    await page.getByRole('button', { name: 'Close' }).click()
+    await expect(page.locator('dialog.lab-dialog')).toBeHidden()
   })
 })

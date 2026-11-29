@@ -11,7 +11,8 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/present/` | A 9-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
 | `/audit/` | A review of the current optikwave.com: what a visitor sees, why it matters, and how the concept handles it |
 | `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
-| `/scroll-stories/` | Three scroll-driven stories: Build the node, Strip the fibre, Five chassis. The scene is pinned and the scroll plays it, forwards and backwards |
+| `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many colours one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
+| `/prototypes/` | Live previews of four ways to use the stories: all three in the home page, story 3 only, three more stories, and three site versions side by side |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
@@ -88,7 +89,20 @@ The technique of scroll-scrubbed product pages, with OptikWave's own content (`s
 3. **Five chassis options. One service architecture.** (brochure slide 7): a 19-inch rack drawn to scale
    (482.6 mm wide, 44.45 mm per unit); the slot grows from 1U to 2U to 5U through the five chassis, with their figures.
 
+4. **Copper to fibre** (MC-C101): copper in on TX, the LINK/ACT LED, light out on FX, with the site's wording.
+5. **Many colours, one fibre**: eight wavelengths bend into the MUX, travel as one, and a prism splits them again.
+6. **Fill the band**: the C-band fills with 96 × 200G (19.2 Tb/s), regroups as 48 × 400G, then 48 × 800G (38.4 Tb/s);
+   brochure figures, labelled as a theoretical maximum.
+
 With reduced motion each story is a list of stills with its text.
+
+### Prototypes in the home page
+
+- `?stories=all`: Strip the fibre after the hero; Build the node and Five chassis in the UTP series section
+  (Five chassis replaces the chassis tabs).
+- `?stories=rack`: only Five chassis, in place of the chassis tabs.
+- `?embed=1`: used by the previews on `/prototypes/`. The page never saves a background or effects choice to the
+  browser, hides the switch, and uses the flat drawings instead of WebGL.
 
 ## Section background effects
 

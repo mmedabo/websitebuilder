@@ -1,14 +1,18 @@
 import ThemeSwitch from './components/ThemeSwitch'
-import { useRevealAll } from './hooks'
+import { useHashScroll, useRevealAll } from './hooks'
 import { Footer, Nav } from './sections/Chrome'
 import { Contact, Insights, Partners, Solutions, Why } from './sections/Company'
 import Hero from './sections/Hero'
 import Journey from './sections/Journey'
 import Planner from './sections/Planner'
 import { Boards, Converters, Platform } from './sections/Platform'
+import { storiesMode } from './stories/mode'
+import { StoryStrip } from './stories/parts'
 
 export default function App() {
   useRevealAll()
+  useHashScroll()
+  const stories = storiesMode()
   return (
     <>
       <a className="skip" href="#main">
@@ -17,8 +21,9 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        {stories === 'all' && <StoryStrip />}
         <Journey />
-        <Platform />
+        <Platform stories={stories} />
         <Boards />
         <Planner />
         <Converters />

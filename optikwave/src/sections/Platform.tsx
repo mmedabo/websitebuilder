@@ -1,8 +1,11 @@
+import { StoryNode, StoryRack } from '../stories/parts'
+import type { StoriesMode } from '../stories/mode'
 import Backdrop from '../components/Backdrop'
 import { useState, type KeyboardEvent } from 'react'
 import { BASE, boards, chassis, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
 
-export function Platform() {
+// `stories`: prototype modes from ?stories= (all: Build the node and Five chassis; rack: Five chassis only).
+export function Platform({ stories = null }: { stories?: StoriesMode }) {
   const [sel, setSel] = useState(0)
   const c = chassis[sel]
   // Arrow keys move between chassis tabs.
@@ -38,7 +41,11 @@ export function Platform() {
             </li>
           ))}
         </ul>
+        {stories === 'all' && <StoryNode />}
 
+        {stories ? (
+          <StoryRack />
+        ) : (
         <div className="explorer">
           <div className="explorer-tabs" role="tablist" aria-label="UTP chassis" onKeyDown={onKey}>
             {chassis.map((x, i) => (
@@ -79,6 +86,7 @@ export function Platform() {
             </div>
           </div>
         </div>
+        )}
 
         <div className="services-table">
           <h3 className="h3">Client services on one platform</h3>

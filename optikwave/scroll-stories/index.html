@@ -12,11 +12,14 @@
       ;(function () {
         var ok = ['dark', 'screens', 'ink', 'dive', 'auto']
         var c = 'dark'
+        // ?embed=1: a preview inside another page; it never saves choices to the browser.
+        var embed = new URLSearchParams(location.search).get('embed') === '1'
+        if (embed) document.documentElement.dataset.embed = '1'
         try {
           var q = new URLSearchParams(location.search).get('theme')
           var s = localStorage.getItem('ow-theme')
           c = ok.indexOf(q) >= 0 ? q : ok.indexOf(s) >= 0 ? s : 'dark'
-          if (q === c) localStorage.setItem('ow-theme', c)
+          if (q === c && !embed) localStorage.setItem('ow-theme', c)
         } catch (e) {}
         var r = c === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'screens' : 'dark') : c
         document.documentElement.dataset.theme = r
@@ -25,7 +28,7 @@
         try {
           var qf = new URLSearchParams(location.search).get('fx')
           fx = qf === 'off' || (qf !== 'on' && localStorage.getItem('ow-fx') === 'off') ? 'off' : 'on'
-          if (qf) localStorage.setItem('ow-fx', fx)
+          if (qf && !embed) localStorage.setItem('ow-fx', fx)
         } catch (e) {}
         document.documentElement.dataset.fx = fx
       })()

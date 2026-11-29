@@ -3192,3 +3192,112 @@ main > section:not(.hero) .eyebrow::before {
     font-size: var(--fs-20);
   }
 }
+
+/* 6 · Fill the band */
+.band-story {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: var(--s12);
+  padding: var(--s32);
+  color: #e8eef8;
+}
+.band-total {
+  margin: 0;
+  display: grid;
+  gap: var(--s4);
+}
+.band-total strong {
+  font: 600 clamp(2.5rem, 2rem + 3vw, 3.5rem) / 1 var(--f-display);
+}
+.band-total span {
+  font: 500 var(--fs-15) var(--f-mono);
+  color: #9aabc6;
+}
+.band-svg {
+  width: 100%;
+  height: auto;
+}
+.band-svg rect {
+  transition:
+    y 0.25s var(--ease),
+    height 0.25s var(--ease);
+}
+.band-story .band-axis {
+  color: #9aabc6;
+}
+.band-note {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: #9aabc6;
+}
+
+/* Prototypes page */
+:root[data-embed='1'] .theme-switch {
+  display: none;
+}
+.proto {
+  padding-bottom: calc(var(--s48) * 2);
+}
+.proto-list {
+  display: grid;
+  gap: var(--s48);
+  margin-top: var(--s40);
+}
+.proto-card {
+  border-top: 1px solid var(--line-2);
+  padding-top: var(--s16);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: var(--s24);
+}
+.proto-head {
+  display: grid;
+  gap: var(--s8);
+  align-content: start;
+  justify-items: start;
+}
+.proto-head p {
+  margin: 0;
+}
+.proto-frames {
+  display: grid;
+  gap: var(--s12);
+}
+.proto-frames.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.proto-frames figure {
+  margin: 0;
+}
+.proto-frames figcaption {
+  margin-top: var(--s6);
+  font-size: var(--fs-13);
+  color: var(--muted);
+}
+.proto-frame {
+  --scale: 0.5;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.proto-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+  border: 0;
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+}
+@media (max-width: 900px) {
+  .proto-card,
+  .proto-frames.is-three {
+    grid-template-columns: 1fr;
+  }
+}

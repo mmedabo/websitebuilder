@@ -15,13 +15,16 @@ test.describe('pages load', () => {
     ['datasheet/', 'Every spec, on one page per product'],
     ['hero-lab/', 'Ten ideas for the hero, side by side'],
     ['scroll-stories/', 'Scroll, and the hardware tells its own story'],
+    ['prototypes/', 'Four ways to use the scroll stories'],
   ]) {
     test(`${path} renders without errors`, async ({ page }) => {
       const errors = watchErrors(page)
       await page.goto(path)
       await expect(page.locator('h1')).toContainText(heading)
       await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
-      await page.waitForLoadState('networkidle')
+      // The prototypes page embeds six previews; wait for each frame to load (see a11y.spec).
+      if (path.startsWith('prototypes')) for (const f of page.frames()) await f.waitForLoadState('load')
+      else await page.waitForLoadState('networkidle')
       expect(errors).toEqual([])
     })
   }

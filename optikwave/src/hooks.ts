@@ -12,6 +12,8 @@ export function useReducedMotion() {
 }
 
 export function webglSupported() {
+  // Previews (?embed=1) use the flat drawings: several of them run on one page.
+  if (document.documentElement.dataset.embed === '1') return false
   try {
     const c = document.createElement('canvas')
     return !!(c.getContext('webgl2') || c.getContext('webgl'))
@@ -31,6 +33,16 @@ export function useInView<T extends HTMLElement>(margin = '0px') {
     return () => io.disconnect()
   }, [margin])
   return [ref, inView] as const
+}
+
+// A #section in the address scrolls there once the page has rendered.
+export function useHashScroll() {
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (!id) return
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }), 60)
+    return () => clearTimeout(t)
+  }, [])
 }
 
 // Adds `is-in` to every `.reveal` element once it enters the viewport.

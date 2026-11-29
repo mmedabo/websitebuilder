@@ -78,6 +78,8 @@ export function Footer() {
             <br />
             <a href={`${BASE}scroll-stories/`}>Scroll stories</a>
             <br />
+            <a href={`${BASE}prototypes/`}>Prototypes</a>
+            <br />
             <a href={`${BASE}audit/`}>Review of the current site</a>
           </p>
         </div>

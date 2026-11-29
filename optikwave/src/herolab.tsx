@@ -136,6 +136,11 @@ function Lab() {
             </li>
           ))}
         </ol>
+        <p className="lab-more">
+          <a className="btn btn-small" href={`${BASE}scroll-stories/`}>
+            See the scroll stories
+          </a>
+        </p>
         <p className="fine">Sketches in Canvas 2D, to compare ideas. The real hero would be built in three.js like the current one.</p>
       </main>
       <ThemeSwitch />

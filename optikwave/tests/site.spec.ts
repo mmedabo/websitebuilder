@@ -14,6 +14,7 @@ test.describe('pages load', () => {
     ['audit/', 'What a visitor sees on optikwave.com today'],
     ['datasheet/', 'Every spec, on one page per product'],
     ['hero-lab/', 'Ten ideas for the hero, side by side'],
+    ['scroll-stories/', 'Scroll, and the hardware tells its own story'],
   ]) {
     test(`${path} renders without errors`, async ({ page }) => {
       const errors = watchErrors(page)

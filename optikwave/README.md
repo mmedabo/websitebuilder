@@ -11,6 +11,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/present/` | A 9-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
 | `/audit/` | A review of the current optikwave.com: what a visitor sees, why it matters, and how the concept handles it |
 | `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
+| `/scroll-stories/` | Three scroll-driven stories: Build the node, Strip the fibre, Five chassis. The scene is pinned and the scroll plays it, forwards and backwards |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
@@ -75,6 +76,19 @@ Tabs pick a concept and stop the turn; Pause and Play control it. `?hero=1`, `2`
 `?hero=3d` shows the original 3D hero ("Original 3D" button; "Show the three concepts" goes back). With reduced
 motion the concepts do not turn and each shows a still frame. The hero ideas page shows the three concepts above
 the ten tiles.
+
+## Scroll stories
+
+The technique of scroll-scrubbed product pages, with OptikWave's own content (`src/stories.tsx`, `src/stories/strip.ts`):
+
+1. **Build the node**: the UTP1800-2U; the T4QEH, OMD, EDFA and OLP boards slide out one by one with their brochure
+   wording, then slide back in.
+2. **Strip the fibre**: jacket, coating and cladding peel back; the bare core lights up and fans out into eight
+   colours. Layer sizes are the usual single-mode figures, drawn not to scale.
+3. **Five chassis options. One service architecture.** (brochure slide 7): a 19-inch rack drawn to scale
+   (482.6 mm wide, 44.45 mm per unit); the slot grows from 1U to 2U to 5U through the five chassis, with their figures.
+
+With reduced motion each story is a list of stills with its text.
 
 ## Section background effects
 

@@ -76,6 +76,8 @@ export function Footer() {
             <br />
             <a href={`${BASE}hero-lab/`}>Hero ideas</a>
             <br />
+            <a href={`${BASE}scroll-stories/`}>Scroll stories</a>
+            <br />
             <a href={`${BASE}audit/`}>Review of the current site</a>
           </p>
         </div>

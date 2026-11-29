@@ -2944,3 +2944,251 @@ main > section:not(.hero) .eyebrow::before {
     display: none;
   }
 }
+
+/* Scroll stories ------------------------------------------------------------ */
+.story-intro {
+  padding: var(--s40) 0 var(--s24);
+}
+.story {
+  position: relative;
+}
+.story-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--s40);
+  align-items: center;
+}
+.story-stage {
+  position: relative;
+  container-type: size;
+  height: 78svh;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05070d;
+  border: 1px solid rgb(148 180 230 / 0.2);
+}
+.story-text {
+  display: grid;
+  gap: var(--s12);
+}
+.story-text h2 {
+  margin: 0;
+}
+.story-steps {
+  display: grid;
+  min-height: 9rem;
+}
+.story-step {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+.story-step.is-on {
+  opacity: 1;
+  transform: none;
+}
+.story-step p {
+  margin: 0 0 var(--s6);
+  color: var(--muted);
+}
+.story-step .story-step-title {
+  font: 600 var(--fs-22) / 1.2 var(--f-display);
+  color: var(--text);
+}
+.story-bar {
+  height: 3px;
+  background: var(--line);
+}
+.story-bar i {
+  display: block;
+  height: 100%;
+  background: var(--sm);
+  transform-origin: left;
+}
+.story-end {
+  padding: var(--s40) 0 calc(var(--s48) * 2);
+}
+.lab-more {
+  margin-top: var(--s32);
+}
+
+/* 1 · Build the node */
+.node {
+  position: absolute;
+  inset: 0;
+}
+.node-chassis {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62%;
+  height: auto;
+}
+.node-board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(20cqw, 26cqh, 190px);
+  margin: 0;
+  display: grid;
+  gap: var(--s6);
+}
+.node-plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--s8);
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+.node-plate img {
+  max-height: 100%;
+  object-fit: contain;
+}
+.node-board figcaption {
+  font-size: var(--fs-12);
+  color: #9aabc6;
+}
+.node-board strong {
+  display: block;
+  font: 600 var(--fs-14) var(--f-mono);
+  color: #e8eef8;
+}
+
+/* 2 · Strip the fibre */
+.strip-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3 · Five chassis */
+.rack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--s24);
+  align-items: center;
+  padding: var(--s32);
+}
+/* A 19-inch rack is 482.6 mm wide; one unit is 44.45 mm, so six units are 1.81 : 1. */
+.rack-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 482.6 / 266.7;
+  border-left: 6px solid #2c4466;
+  border-right: 6px solid #2c4466;
+  background: repeating-linear-gradient(to top, rgb(148 180 230 / 0.12) 0 1px, transparent 1px calc(100% / 6));
+}
+.rack-u {
+  position: absolute;
+  left: -2.6rem;
+  font: 500 var(--fs-12) var(--f-mono);
+  color: #9aabc6;
+}
+.rack-slot {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 0;
+  outline: 1px dashed rgb(255 214 10 / 0.6);
+}
+.rack-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rack-card {
+  color: #e8eef8;
+}
+.rack-card p {
+  margin: 0;
+}
+.rack-family {
+  color: #ffd60a;
+  font: 600 var(--fs-13) var(--f-mono);
+}
+.rack-name {
+  font: 600 var(--fs-28) / 1.1 var(--f-display);
+  margin: var(--s4) 0 !important;
+}
+.rack-tag {
+  color: #9aabc6;
+  font-size: var(--fs-14);
+}
+.rack-card dl {
+  margin: var(--s16) 0;
+  display: grid;
+  gap: var(--s8);
+}
+.rack-card dt {
+  font-size: var(--fs-12);
+  color: #9aabc6;
+}
+.rack-card dd {
+  margin: 0;
+  font: 600 var(--fs-20) var(--f-display);
+}
+.rack-card a {
+  color: #7dd3fc;
+  font-size: var(--fs-14);
+}
+
+/* Reduced motion: stills in a list */
+.story.is-still {
+  padding: var(--s32) 0;
+}
+.story-stills {
+  display: grid;
+  gap: var(--s32);
+}
+.story-stills .story-stage {
+  height: 50svh;
+  margin-bottom: var(--s12);
+}
+@media (max-width: 900px) {
+  .story-pin {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: var(--s12);
+  }
+  .story-stage {
+    height: 52svh;
+  }
+  .story-steps {
+    min-height: 7rem;
+  }
+  .node-board {
+    width: min(26cqw, 28cqh);
+  }
+  .node-board figcaption {
+    display: none;
+  }
+  .rack {
+    grid-template-columns: 1fr;
+    padding: var(--s16) var(--s16) var(--s16) var(--s48);
+  }
+
+  .rack-card dl {
+    grid-template-columns: repeat(3, 1fr);
+    margin: var(--s8) 0;
+  }
+  .rack-card dd {
+    font-size: var(--fs-15);
+  }
+  .rack-name {
+    font-size: var(--fs-20);
+  }
+}

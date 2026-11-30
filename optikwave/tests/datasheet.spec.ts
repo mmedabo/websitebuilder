@@ -109,9 +109,13 @@ test.describe('datasheet library', () => {
 })
 
 test('site links reach the datasheets', async ({ page }) => {
-  await page.goto('./#platform')
-  await page.locator('#tab-utp1200-5u').click()
-  await page.getByRole('link', { name: 'Open the UTP1200-5U datasheet' }).click()
+  await page.goto('./')
+  // The end of the rack story shows the UTP1200-5U and its datasheet link.
+  await page.evaluate(() => {
+    const el = document.getElementById('five-chassis')!
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY + el.offsetHeight - innerHeight, behavior: 'instant' })
+  })
+  await page.getByRole('link', { name: 'UTP1200-5U datasheet' }).click()
   await expect(page).toHaveURL(/datasheet\/utp1200-5u\/$/)
   await expect(page.locator('#sheet-title')).toHaveText('UTP1200-5U')
 })

@@ -1,5 +1,5 @@
-// Prototype modes for the home page: ?stories=all puts the three scroll stories in the page;
-// ?stories=rack replaces the chassis tabs with the Five chassis story.
+// Prototype modes for the home page: ?stories=all adds Strip the fibre and Build the node.
+// Five chassis is now the standard UTP series section; ?stories=rack still works and shows it.
 export type StoriesMode = 'all' | 'rack' | null
 export function storiesMode(): StoriesMode {
   const v = new URLSearchParams(location.search).get('stories')

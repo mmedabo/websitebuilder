@@ -1,31 +1,12 @@
 import { StoryNode, StoryRack } from '../stories/parts'
 import type { StoriesMode } from '../stories/mode'
 import Backdrop from '../components/Backdrop'
-import { useState, type KeyboardEvent } from 'react'
-import { BASE, boards, chassis, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
+import { useState } from 'react'
+import { BASE, boards, converterCommon, converters, img, lines, utpFeatures, utpServices, type Board } from '../content'
 
-// `stories`: prototype modes from ?stories= (all: Build the node and Five chassis; rack: Five chassis only).
+// The chassis appear as the Five chassis scroll story: the rack grows from 1U to 5U.
+// `stories` = 'all' (from ?stories=all) adds Build the node above it.
 export function Platform({ stories = null }: { stories?: StoriesMode }) {
-  const [sel, setSel] = useState(0)
-  const c = chassis[sel]
-  // Arrow keys move between chassis tabs.
-  const onKey = (e: KeyboardEvent) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (!d) return
-    const n = (sel + d + chassis.length) % chassis.length
-    setSel(n)
-    document.getElementById(`tab-${chassis[n].id}`)?.focus()
-  }
-  const specs: [string, string | undefined][] = [
-    ['Service slots', c.slots],
-    ['Size (H × W × D)', c.size],
-    ['Weight', c.weight],
-    ['Max capacity', c.capacity],
-    ['Cooling', c.cooling],
-    ['Power (1+1)', c.power.join(' · ')],
-    ['Environment', c.climate],
-    ['Racks', c.racks],
-  ]
   return (
     <section id="platform" className="section platform">
       <Backdrop kind="fibres" />
@@ -43,50 +24,7 @@ export function Platform({ stories = null }: { stories?: StoriesMode }) {
         </ul>
         {stories === 'all' && <StoryNode />}
 
-        {stories ? (
-          <StoryRack />
-        ) : (
-        <div className="explorer">
-          <div className="explorer-tabs" role="tablist" aria-label="UTP chassis" onKeyDown={onKey}>
-            {chassis.map((x, i) => (
-              <button
-                key={x.id}
-                id={`tab-${x.id}`}
-                role="tab"
-                aria-selected={i === sel}
-                aria-controls="chassis-panel"
-                tabIndex={i === sel ? 0 : -1}
-                onClick={() => setSel(i)}
-              >
-                <span className="tab-family">{x.family}</span>
-                {x.name.replace(`${x.family}-`, '')}
-              </button>
-            ))}
-          </div>
-          <div id="chassis-panel" className="explorer-panel" role="tabpanel" aria-labelledby={`tab-${c.id}`}>
-            <figure className="chassis-shot">
-              <img key={c.id} src={img(c.img)} alt={`${c.name} chassis, front view`} />
-            </figure>
-            <div>
-              <h3 className="h3">{c.name}</h3>
-              <p className="muted">{c.bestFit}</p>
-              <dl className="specs">
-                {specs
-                  .filter(([, v]) => v)
-                  .map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-              </dl>
-              <a className="btn btn-small" href={`${BASE}datasheet/${c.id}/`}>
-                Open the {c.name} datasheet
-              </a>
-            </div>
-          </div>
-        </div>
-        )}
+        <StoryRack />
 
         <div className="services-table">
           <h3 className="h3">Client services on one platform</h3>

@@ -99,8 +99,8 @@ With reduced motion each story is a list of stills with its text.
 ### Prototypes in the home page
 
 - `?stories=all`: Strip the fibre after the hero; Build the node and Five chassis in the UTP series section
-  (Five chassis replaces the chassis tabs).
-- `?stories=rack`: only Five chassis, in place of the chassis tabs.
+  (Five chassis is the standard UTP series section).
+- Five chassis is the standard UTP series section of the home page; the old `?stories=rack` links still open it.
 - `?embed=1`: used by the previews on `/prototypes/`. The page never saves a background or effects choice to the
   browser, hides the switch, and uses the flat drawings instead of WebGL.
 
@@ -170,7 +170,7 @@ back inside a light page. The scenes take an `ink` palette (`src/scenes/palette.
 ## Tests
 
 `tests/site.spec.ts` checks page load without errors, images, no sideways scroll, nav links, the journey stage tracking,
-the fibre-cut and weak-channel demos, chassis tabs, the board filter, four planner cases, the deck navigation, and the
+the fibre-cut and weak-channel demos, the rack story in the UTP series, the board filter, four planner cases, the deck navigation, and the
 reduced-motion fallback. `tests/datasheet.spec.ts` checks every datasheet address, the verbatim values and review flags,
 the diagrams, the print layout (white, at most three A4 pages), copy link, the finder, the compare and the search.
 `tests/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on every page type.

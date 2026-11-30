@@ -83,16 +83,10 @@ test.describe('home page', () => {
     await expect(page.locator('#step-monitor .spectrum-bar').nth(5)).toHaveAttribute('height', '18')
   })
 
-  test('chassis tabs switch the specs', async ({ page, isMobile }) => {
-    await page.goto('./#platform')
-    await page.locator('#tab-utp1800-2u').click()
-    await expect(page.locator('#chassis-panel h3')).toHaveText('UTP1800-2U')
-    await expect(page.locator('#chassis-panel')).toContainText('12.8T')
-    if (!isMobile) {
-      await page.keyboard.press('ArrowRight')
-      await expect(page.locator('#chassis-panel h3')).toHaveText('UTP1200-1U')
-      await expect(page.locator('#tab-utp1200-1u')).toBeFocused()
-    }
+  test('the UTP series shows the chassis as the rack story', async ({ page }) => {
+    await page.goto('./')
+    await expect(page.locator('#platform #five-chassis')).toHaveCount(1)
+    await expect(page.locator('#platform [role=tablist]')).toHaveCount(0)
   })
 
   test('board filter shows the right boards', async ({ page }) => {

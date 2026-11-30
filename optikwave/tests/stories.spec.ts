@@ -67,24 +67,18 @@ test.describe('scroll stories', () => {
 })
 
 test.describe('story prototypes', () => {
-  test('?stories=all puts the three stories in the home page', async ({ page }) => {
+  test('?stories=all adds Strip the fibre and Build the node', async ({ page }) => {
     await page.goto('./?stories=all')
     await expect(page.locator('main section.story')).toHaveCount(3)
     await expect(page.locator('#strip-the-fibre + #journey')).toHaveCount(1)
-    await expect(page.locator('#platform .explorer')).toHaveCount(0)
   })
 
-  test('?stories=rack swaps only the chassis tabs', async ({ page }) => {
-    await page.goto('./?stories=rack')
-    await expect(page.locator('main section.story')).toHaveCount(1)
-    await expect(page.locator('#platform #five-chassis')).toHaveCount(1)
-    await expect(page.locator('#platform .explorer')).toHaveCount(0)
-  })
-
-  test('the default home page has no stories', async ({ page }) => {
-    await page.goto('./')
-    await expect(page.locator('main section.story')).toHaveCount(0)
-    await expect(page.locator('#platform .explorer')).toHaveCount(1)
+  test('the standard home page has the rack story in the UTP series, and old ?stories=rack links still work', async ({ page }) => {
+    for (const path of ['./', './?stories=rack']) {
+      await page.goto(path)
+      await expect(page.locator('main section.story')).toHaveCount(1)
+      await expect(page.locator('#platform #five-chassis')).toHaveCount(1)
+    }
   })
 
   test('the prototypes page previews the four options without saving their choices', async ({ page }) => {

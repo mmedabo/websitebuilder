@@ -701,87 +701,6 @@ main > section:not(.hero) .eyebrow::before {
   color: var(--muted);
   font-size: var(--fs-14);
 }
-.explorer {
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--panel);
-  overflow: hidden;
-}
-.explorer-tabs {
-  display: flex;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
-}
-.explorer-tabs button {
-  flex: 1 0 auto;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  padding: var(--s16) var(--s24);
-  font: 600 var(--fs-16) var(--f-display);
-  cursor: pointer;
-  text-align: left;
-}
-.explorer-tabs button[aria-selected='true'] {
-  color: var(--text);
-  border-color: var(--accent-2);
-  background: var(--panel-2);
-}
-.tab-family {
-  display: block;
-  font: 500 var(--fs-12) / 1.4 var(--f-body);
-  color: var(--muted);
-}
-.explorer-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--s32);
-  padding: var(--s32);
-  align-items: center;
-}
-.chassis-shot {
-  margin: 0;
-  min-height: 220px;
-  display: grid;
-  place-items: center;
-  background: repeating-linear-gradient(transparent 0 43px, rgb(148 180 230 / 0.06) 43px 44px);
-  border-radius: var(--r);
-  perspective: 900px;
-}
-.chassis-shot img {
-  max-height: 260px;
-  object-fit: contain;
-  filter: drop-shadow(0 30px 30px rgb(0 0 0 / 0.6));
-  animation: shot-in 0.5s var(--ease);
-}
-@keyframes shot-in {
-  from {
-    opacity: 0;
-    transform: rotateY(-12deg) translateX(-20px);
-  }
-}
-.specs {
-  margin: var(--s16) 0 0;
-  display: grid;
-  gap: 0;
-}
-.specs div {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: var(--s12);
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--fs-14);
-}
-.specs dt {
-  color: var(--muted);
-}
-.specs dd {
-  margin: 0;
-  font-family: var(--f-mono);
-  font-size: var(--fs-13);
-}
 .services-table {
   margin-top: var(--s48);
 }
@@ -805,13 +724,6 @@ main > section:not(.hero) .eyebrow::before {
 @media (max-width: 800px) {
   .features {
     grid-template-columns: 1fr;
-  }
-  .explorer-panel {
-    grid-template-columns: 1fr;
-    padding: var(--s16);
-  }
-  .specs div {
-    grid-template-columns: 8rem 1fr;
   }
 }
 

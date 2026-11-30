@@ -34,10 +34,10 @@ const OPTIONS = [
   },
   {
     no: 2,
-    title: 'Story 3 in the home page',
-    text: 'Only Five chassis, in place of the chassis tabs in the UTP series section.',
-    frames: [{ src: '?stories=rack#five-chassis', label: 'Home page with Five chassis' }],
-    open: '?stories=rack#five-chassis',
+    title: 'Story 3 in the home page (now the standard)',
+    text: 'Five chassis is the UTP series section of the home page: the rack grows from 1U to 5U as you scroll.',
+    frames: [{ src: '#five-chassis', label: 'Home page with Five chassis' }],
+    open: '#five-chassis',
   },
   {
     no: 3,

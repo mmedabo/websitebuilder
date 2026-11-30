@@ -72,7 +72,7 @@ function Flow({ look, globe }: { look: Look; globe: Globe }) {
     <>
       {globe === 'photo' && (
         <div className="globe-photo" aria-hidden="true">
-          <img src={img('globe-photo')} srcSet={`${img('globe-photo-960')} 960w, ${img('globe-photo')} 1920w`} sizes="100vw" alt="" />
+          <img src={img('globe-photo')} srcSet={`${img('globe-photo-960')} 960w, ${img('globe-photo')} 1920w, ${img('globe-photo-3840')} 3840w`} sizes="100vw" alt="" />
         </div>
       )}
       <canvas ref={ref} id="flow" aria-hidden="true" />

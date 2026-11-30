@@ -91,8 +91,9 @@ background and flow comes from a friend's version of the site; the code, the glo
   travelling toward the viewer; scroll speed pushes them. After the first screen the bundle calms behind the content.
 - **Globe** (`?globe=photo` or `?globe=drawn`):
   - Photo (default): an original image of Earth at night, with fibre routes from Singapore across Southeast Asia
-    (`public/img/globe-photo.webp`, 1920 px, and a 960 px copy for phones). Generated for this concept with
-    FLUX.2 [dev] on Cloudflare Workers AI. It is not a stock photo.
+    (`public/img/globe-photo-3840.webp`, `globe-photo.webp` at 1920 px and `globe-photo-960.webp` for phones; the
+    browser picks one by screen size and pixel density). Generated for this concept with FLUX.2 [dev] on Cloudflare
+    Workers AI at 1920 px, then upscaled 4× with Real-ESRGAN (x4plus) and reduced to 3840 px. It is not a stock photo.
   - Drawn: a dotted Earth drawn in code, with network arcs from Singapore and light travelling on them.
 - **Background** (`?look=dark` or `?look=light`): dark is the default. Light uses a pale page, ink-coloured strands
   and the photo globe in a framed panel.

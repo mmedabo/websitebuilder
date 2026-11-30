@@ -8,11 +8,29 @@
     <title>OptikWave · Design 2 (design concept)</title>
     <link rel="icon" type="image/webp" href="/img/logo-mark.webp" />
     <script>
-      // Design 2: dark only, with its own background; effects stay on.
-      document.documentElement.dataset.theme = 'dark'
-      document.documentElement.dataset.design = '2'
-      document.documentElement.dataset.fx = 'on'
-      if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.dataset.embed = '1'
+      // Design 2: its own look (dark or light) and hero globe (photo or drawn), before first paint.
+      ;(function () {
+        var d = document.documentElement
+        var q = new URLSearchParams(location.search)
+        var embed = q.get('embed') === '1'
+        var look = 'dark'
+        var globe = 'photo'
+        try {
+          look = q.get('look') || localStorage.getItem('ow-v2-look') || 'dark'
+          globe = q.get('globe') || localStorage.getItem('ow-v2-globe') || 'photo'
+          if (!embed && q.get('look')) localStorage.setItem('ow-v2-look', look)
+          if (!embed && q.get('globe')) localStorage.setItem('ow-v2-globe', globe)
+        } catch (e) {}
+        if (look !== 'light') look = 'dark'
+        if (globe !== 'drawn') globe = 'photo'
+        d.dataset.design = '2'
+        d.dataset.look = look
+        d.dataset.globe = globe
+        // The light look reuses Design 1's light tokens, so the dark "screens" stay dark.
+        d.dataset.theme = look === 'light' ? 'screens' : 'dark'
+        d.dataset.fx = 'on'
+        if (embed) d.dataset.embed = '1'
+      })()
     </script>
   </head>
   <body>

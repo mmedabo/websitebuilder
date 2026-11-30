@@ -14,6 +14,15 @@ function route() {
   return sheetById(new URLSearchParams(location.search).get('p') ?? fromPath)
 }
 
+// "Home" goes back to the design the visitor came from (set by the design switch).
+function home() {
+  try {
+    return sessionStorage.getItem('ow-home') || BASE
+  } catch {
+    return BASE
+  }
+}
+
 function Page() {
   const sheet = route()
   useEffect(() => {
@@ -22,11 +31,12 @@ function Page() {
   return (
     <div className="ds-page">
       <header className="ds-bar wrap">
-        <a className="brand" href={BASE}>
+        <a className="brand" href={home()}>
           <img src={img('logo-mark')} alt="" width="30" height="30" />
           <img className="brand-word" src={img('logo-word')} alt="OptikWave concept home" width="112" height="15" />
         </a>
         <nav aria-label="Datasheets">
+          <a href={home()}>Home</a>
           {sheet && <a href={`${BASE}datasheet/`}>All datasheets</a>}
           <span className="concept-tag">Concept</span>
         </nav>

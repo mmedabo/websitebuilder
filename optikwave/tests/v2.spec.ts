@@ -35,12 +35,32 @@ test.describe('Design 2', () => {
     await expect(page.locator('.rail-node.is-on')).toContainText('Connect')
   })
 
-  test('Design 1 and Design 2 link to each other', async ({ page }) => {
+  // On phones the switch folds into one "Options" button.
+  const openOptions = async (page: import('@playwright/test').Page) => {
+    const t = page.locator('.ds-toggle')
+    if (await t.isVisible()) await t.click()
+  }
+
+  test('the header switch moves between Design 1 and Design 2, and stays on screen', async ({ page }) => {
     await page.goto('v2/')
-    await expect(page.locator('.design-switch a[aria-current=page]')).toHaveText('Design 2')
-    await page.locator('.design-switch a', { hasText: 'Design 1' }).click()
+    await expect(page.locator('.v2-head .design-pick a[aria-current=page]')).toHaveAccessibleName('Design 2')
+    await page.evaluate(() => scrollTo({ top: innerHeight * 4, behavior: 'instant' }))
+    await expect(page.locator('.v2-head')).toBeInViewport()
+    await page.getByRole('link', { name: 'Design 1', exact: true }).click()
     await expect(page.locator('html')).not.toHaveAttribute('data-design', '2')
-    await page.locator('.footer a', { hasText: 'Design 2' }).click()
+    await page.evaluate(() => scrollTo({ top: innerHeight * 4, behavior: 'instant' }))
+    await expect(page.locator('.nav .design-pick')).toBeInViewport()
+    await page.locator('.nav').getByRole('link', { name: 'Design 2', exact: true }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-design', '2')
+  })
+
+  test('the datasheets link back to the design the visitor came from', async ({ page }) => {
+    await page.goto('v2/')
+    await page.goto('datasheet/utp1800-2u/')
+    await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }))
+    const home = page.locator('.ds-bar').getByRole('link', { name: 'Home', exact: true })
+    await expect(home).toBeInViewport()
+    await home.click()
     await expect(page.locator('html')).toHaveAttribute('data-design', '2')
   })
 
@@ -59,5 +79,23 @@ test.describe('Design 2', () => {
     await page.evaluate(() => scrollTo({ top: innerHeight * 2, behavior: 'instant' }))
     await expect(page.locator('canvas#flow')).toBeVisible()
     expect(errors).toEqual([])
+  })
+  test('the light background and the two globes can be chosen and are kept', async ({ page }) => {
+    await page.goto('v2/')
+    await expect(page.locator('html')).toHaveAttribute('data-globe', 'photo')
+    await expect(page.locator('.globe-photo img')).toHaveJSProperty('complete', true)
+    expect(await page.locator('.globe-photo img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+    await openOptions(page)
+    await page.getByRole('radio', { name: 'Light' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'light')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(238, 244, 249)')
+    await page.getByRole('radio', { name: 'Drawn globe' }).click()
+    await expect(page.locator('.globe-photo')).toHaveCount(0)
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'light')
+    await expect(page.locator('html')).toHaveAttribute('data-globe', 'drawn')
+    await page.goto('v2/?look=dark&globe=photo')
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'dark')
+    await expect(page.locator('.globe-photo')).toHaveCount(1)
   })
 })

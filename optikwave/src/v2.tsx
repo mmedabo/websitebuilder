@@ -6,7 +6,7 @@ import './v2/v2.css'
 import { BASE, company, img, notABroker, proofPoints } from './content'
 import { useHashScroll, useReducedMotion, useRevealAll } from './hooks'
 import { Contact, Insights, Partners, Solutions, Why } from './sections/Company'
-import { Footer } from './sections/Chrome'
+import { DesignPick, Footer } from './sections/Chrome'
 import Journey from './sections/Journey'
 import Planner from './sections/Planner'
 import { Boards, Converters, Platform } from './sections/Platform'
@@ -14,7 +14,7 @@ import { startFlow } from './v2/flow'
 
 // Design 2: the same content and visuals as Design 1, in a different frame: one fixed
 // background that travels from a globe into a fibre bundle as you scroll, a progress rail,
-// glass panels and a glowing type style. Dark only.
+// glass panels and a glowing type style. Dark or light, with a photo or a drawn globe.
 
 const NAV = [
   ['journey', 'How it works'],
@@ -40,11 +40,46 @@ const RAIL: [string, string][] = [
   ['contact', 'Connect'],
 ]
 
-function Flow() {
+// Look (dark or light) and globe (photo or drawn) are set before the first paint by the
+// script in v2/index.html, from ?look= / ?globe= or the saved choice.
+type Look = 'dark' | 'light'
+type Globe = 'photo' | 'drawn'
+const html = document.documentElement
+function useSetting<T extends string>(key: 'look' | 'globe', storage: string, fallback: T) {
+  const [v, setV] = useState<T>(() => (html.dataset[key] as T) || fallback)
+  const set = (next: T) => {
+    html.dataset[key] = next
+    if (key === 'look') html.dataset.theme = next === 'light' ? 'screens' : 'dark'
+    if (new URLSearchParams(location.search).get('embed') !== '1')
+      try {
+        localStorage.setItem(storage, next)
+      } catch {
+        // Private mode: the choice lasts for this page only.
+      }
+    const u = new URL(location.href)
+    u.searchParams.set(key, next)
+    history.replaceState(history.state, '', u)
+    setV(next)
+  }
+  return [v, set] as const
+}
+
+function Flow({ look, globe }: { look: Look; globe: Globe }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
-  useEffect(() => startFlow(ref.current!, reduced), [reduced])
-  return <canvas ref={ref} id="flow" aria-hidden="true" />
+  useEffect(() => startFlow(ref.current!, reduced, { light: look === 'light', photo: globe === 'photo' }), [reduced, look, globe])
+  return (
+    <>
+      {globe === 'photo' && (
+        <div className="globe-photo" aria-hidden="true">
+          <img src={img('globe-photo')} srcSet={`${img('globe-photo-960')} 960w, ${img('globe-photo')} 1920w`} sizes="100vw" alt="" />
+        </div>
+      )}
+      <canvas ref={ref} id="flow" aria-hidden="true" />
+      {/* Past the hero, a veil between the moving light and the content keeps text readable. */}
+      <div className="v2-veil" aria-hidden="true" />
+    </>
+  )
 }
 
 // The progress rail: a glowing line that fills as you scroll, one node per section.
@@ -98,8 +133,16 @@ function Rail() {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  // Past the top, the header gets a solid bar so the menu stays readable over the content.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(scrollY > 24)
+    on()
+    addEventListener('scroll', on, { passive: true })
+    return () => removeEventListener('scroll', on)
+  }, [])
   return (
-    <header className="v2-head">
+    <header className={scrolled ? 'v2-head is-scrolled' : 'v2-head'}>
       <a className="brand" href={`${BASE}v2/`}>
         <img src={img('logo-mark')} alt="" width="30" height="30" />
         <img className="brand-word" src={img('logo-word')} alt="OptikWave" width="112" height="15" />
@@ -113,6 +156,7 @@ function Header() {
         <a href={`${BASE}datasheet/`}>Datasheets</a>
       </nav>
       <div className="v2-end">
+        <DesignPick current={2} />
         <a className="v2-btn" href="#contact">
           Talk to sales
         </a>
@@ -173,23 +217,40 @@ function Promise() {
   )
 }
 
-function DesignSwitch() {
+function DesignSwitch({ look, setLook, globe, setGlobe }: { look: Look; setLook: (l: Look) => void; globe: Globe; setGlobe: (g: Globe) => void }) {
+  // On phones the choices fold into one button, so they never cover the content.
+  const [open, setOpen] = useState(false)
   return (
-    <nav className="design-switch" aria-label="Design">
-      <a href={BASE}>Design 1</a>
-      <a href={`${BASE}v2/`} aria-current="page">
-        Design 2
-      </a>
-    </nav>
+    <div className={open ? 'design-switch is-open' : 'design-switch'}>
+      <button className="ds-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        Options
+      </button>
+      <div className="ds-group" role="radiogroup" aria-label="Background">
+        {(['dark', 'light'] as const).map((l) => (
+          <button key={l} role="radio" aria-checked={look === l} onClick={() => setLook(l)}>
+            {l === 'dark' ? 'Dark' : 'Light'}
+          </button>
+        ))}
+      </div>
+      <div className="ds-group" role="radiogroup" aria-label="Hero globe">
+        {(['photo', 'drawn'] as const).map((g) => (
+          <button key={g} role="radio" aria-checked={globe === g} onClick={() => setGlobe(g)}>
+            {g === 'photo' ? 'Photo globe' : 'Drawn globe'}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
 
 function App() {
   useRevealAll()
   useHashScroll()
+  const [look, setLook] = useSetting<Look>('look', 'ow-v2-look', 'dark')
+  const [globe, setGlobe] = useSetting<Globe>('globe', 'ow-v2-globe', 'photo')
   return (
     <>
-      <Flow />
+      <Flow look={look} globe={globe} />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -210,7 +271,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <DesignSwitch />
+      <DesignSwitch look={look} setLook={setLook} globe={globe} setGlobe={setGlobe} />
     </>
   )
 }

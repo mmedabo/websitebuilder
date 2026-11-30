@@ -13,7 +13,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
 | `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many wavelengths one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
 | `/prototypes/` | Live previews of four ways to use the stories: all three in the home page, story 3 only, three more stories, and three site versions side by side |
-| `/v2/` | **Design 2**: the same content and visuals in a different frame: a fixed background that travels from a globe into a fibre bundle, a progress rail, glass panels. Dark only |
+| `/v2/` | **Design 2**: the same content and visuals in a different frame: a fixed background that travels from a globe into a fibre bundle, a progress rail, glass panels. Dark or light; photo or drawn globe |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
@@ -60,6 +60,8 @@ The current Datasheet page offers one 25 MB PowerPoint file. The concept turns t
   UTP1200-5U depend on the power supply), port paths for each converter mode, line rate against grid slot for the boards,
   a reach chart for the MC-X101 optics, and the product's place in the DWDM link.
 - **Print:** an A4 stylesheet. Every sheet prints to two or three pages, white, with its source and the contact line.
+- **Header:** stays at the top while the sheet scrolls. "Home" goes back to the design the visitor came from
+  (Design 1 or Design 2); "All datasheets" goes to the library.
 - **Library:** a chassis finder (role, slots, airflow), a compare that marks the rows that differ, and a spec search that
   treats every dash alike, so "-72" finds "–72".
 
@@ -84,16 +86,31 @@ the ten tiles.
 A second design for the customer to compare, at `/v2/` (`v2/index.html`, `src/v2.tsx`, `src/v2/`). The idea for the
 background and flow comes from a friend's version of the site; the code, the globe and all content are ours.
 
-- **Background** (`src/v2/flow.ts`): one fixed canvas. Behind the hero, a dotted Earth drawn in code (no photos),
-  with network arcs from Singapore and light travelling on them. Scrolling past the hero "dives" in: the globe grows
+- **Background** (`src/v2/flow.ts`): one fixed canvas. Scrolling past the hero "dives" in: the globe grows
   and fades, and a bundle of thirty fibre strands flows across the page with photons (one per wavelength colour)
   travelling toward the viewer; scroll speed pushes them. After the first screen the bundle calms behind the content.
+- **Globe** (`?globe=photo` or `?globe=drawn`):
+  - Photo (default): an original image of Earth at night, with fibre routes from Singapore across Southeast Asia
+    (`public/img/globe-photo.webp`, 1920 px, and a 960 px copy for phones). Generated for this concept with
+    FLUX.2 [dev] on Cloudflare Workers AI. It is not a stock photo.
+  - Drawn: a dotted Earth drawn in code, with network arcs from Singapore and light travelling on them.
+- **Background** (`?look=dark` or `?look=light`): dark is the default. Light uses a pale page, ink-coloured strands
+  and the photo globe in a framed panel.
+- **Readability**: past the hero, a veil between the moving light and the content keeps text readable. Panels are
+  more opaque, rail labels sit on a solid chip, and text over the strands has a halo. A scripted check scrolls the
+  page in half-screen steps on desktop and phone and measures the contrast of every text against the pixels behind
+  it. Dark went from 161 to 11 samples below WCAG AA; light from 621 to 9. The rest are small rail labels and text
+  passing under the fixed switch at the bottom.
+- **Switches**: "Design 1 / Design 2" is in the header of both designs (D1 / D2 on phones). The background and
+  globe choice is at the bottom left; on phones it folds into an "Options" button. Choices are kept in the address
+  and in the browser.
+- **Header**: stays at the top while you scroll, with a solid bar once you leave the hero, so the menu is always one
+  tap away.
 - **Flow**: a progress rail on the left with one node per section; uppercase monospaced labels; glass panels;
-  glowing pill buttons; a dark halo behind text over the strands.
+  glowing pill buttons.
 - **Content**: the same sections as Design 1 (the 3D walk-through, the rack story, boards, planner, converters,
   solutions, why, partners, insights, contact), plus "Not a parts broker" with the three proof points.
-- Styles are scoped to `[data-design='2']`, so Design 1 is unchanged. Design 2 ignores the background switch and is
-  dark only. A "Design 1 / Design 2" switch on Design 2 and a footer link on Design 1 connect the two.
+- Styles are scoped to `[data-design='2']`, so Design 1 is unchanged. Design 2 ignores the Design 1 background switch.
 
 ## Scroll stories
 

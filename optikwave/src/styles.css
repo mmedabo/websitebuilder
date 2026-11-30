@@ -1515,12 +1515,74 @@ main > section:not(.hero) .eyebrow::before {
   transition: width 0.4s var(--ease);
 }
 
+/* Design 1 / Design 2 switch in the headers */
+.design-pick {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+}
+.design-pick a {
+  padding: 5px 9px;
+  border-radius: 3px;
+  font: 600 var(--fs-12) / 1 var(--f-body);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.design-pick a:hover {
+  color: var(--text);
+}
+.design-pick a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dp-short {
+  display: none;
+}
+@media (max-width: 560px) {
+  /* "D1 / D2" on phones; the hidden word keeps the spoken name "Design 1". */
+  .dp-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav-end .concept-tag,
+  .nav-end .btn-small {
+    display: none;
+  }
+  .dp-short {
+    display: inline;
+  }
+}
+
 /* Datasheets -------------------------------------------------------------- */
+/* The bar stays at the top while the sheet scrolls, so Home and the list are always one tap away. */
 .ds-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--s20) 0;
+  gap: var(--s12);
+  padding: var(--s12) 0;
+  background: rgb(var(--scrim) / 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.ds-bar nav a {
+  color: var(--text);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  /* Each sheet's footer still says it is a design concept. */
+  .ds-bar .concept-tag {
+    display: none;
+  }
 }
 .ds-bar nav {
   display: flex;

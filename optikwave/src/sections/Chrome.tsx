@@ -10,6 +10,31 @@ export const NAV = [
   ['contact', 'Contact'],
 ] as const
 
+// Design 1 / Design 2 switch, in the header of both designs. It also records which design the
+// visitor came from, so the datasheet pages can link back to the right home page.
+export function DesignPick({ current }: { current: 1 | 2 }) {
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('ow-home', current === 2 ? `${BASE}v2/` : BASE)
+    } catch {
+      // Private mode: the datasheet "Home" link goes to Design 1.
+    }
+  }, [current])
+  return (
+    <nav className="design-pick" aria-label="Design">
+      {([1, 2] as const).map((d) => (
+        <a key={d} href={d === 2 ? `${BASE}v2/` : BASE} aria-current={d === current ? 'page' : undefined}>
+          <span className="dp-short" aria-hidden="true">
+            D
+          </span>
+          <span className="dp-word">Design </span>
+          {d}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 export function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -35,6 +60,7 @@ export function Nav() {
           <a href={`${BASE}datasheet/`}>Datasheets</a>
         </nav>
         <div className="nav-end">
+          <DesignPick current={1} />
           <span className="concept-tag" title="Design concept. Not the official OptikWave website.">
             Concept
           </span>

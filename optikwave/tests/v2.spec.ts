@@ -1,6 +1,19 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Design 2', () => {
+  // CI's WebKit has no GPU: the frosted-glass blur over a moving canvas starves its frames
+  // (the same reason the II tests turn blur off there). The live site keeps the blur.
+  test.beforeEach(async ({ page, browserName }) => {
+    if (browserName !== 'webkit') return
+    await page.addInitScript(() =>
+      addEventListener('DOMContentLoaded', () => {
+        const st = document.createElement('style')
+        st.textContent = '*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'
+        document.head.append(st)
+      }),
+    )
+  })
+
   test('loads with its background, rail and all sections, without errors', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(String(e)))

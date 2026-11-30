@@ -4,6 +4,7 @@
 //    fibres flows across the page with photons travelling through it toward the viewer.
 // Scroll speed pushes the photons. Reduced motion: frames follow the scroll only.
 import { CHANNELS } from '../channels'
+import { glow } from '../herolab/samples'
 
 const TAU = Math.PI * 2
 const D2R = Math.PI / 180
@@ -48,10 +49,13 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
   const c = cv.getContext('2d')!
   let W = 0
   let H = 0
+  // Phones draw at device-independent resolution: the background is soft light, not detail.
+  let small = false
   const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2)
     W = innerWidth
     H = innerHeight
+    small = W < 700
+    const dpr = Math.min(devicePixelRatio || 1, small ? 1 : 1.5)
     cv.width = Math.round(W * dpr)
     cv.height = Math.round(H * dpr)
     c.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -189,16 +193,7 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
       const k = (a.ph + t * a.sp) % 1
       const p = rot(a.pts[Math.floor(k * 56)], yaw, pitch)
       if (p[2] > 0) {
-        const x = cx + p[0] * R
-        const y = cy - p[1] * R
-        const hg = c.createRadialGradient(x, y, 0, x, y, 9)
-        hg.addColorStop(0, `rgba(255,255,255,${alpha})`)
-        hg.addColorStop(0.35, a.col + 'aa')
-        hg.addColorStop(1, a.col + '00')
-        c.fillStyle = hg
-        c.beginPath()
-        c.arc(x, y, 9, 0, TAU)
-        c.fill()
+        glow(c, cx + p[0] * R, cy - p[1] * R, 9, a.col, alpha)
       }
     }
     // City nodes; the hub pulses.
@@ -216,12 +211,22 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
     c.globalCompositeOperation = 'source-over'
   }
 
-  function drawBundle(F: number, prog: number, dt: number) {
-    if (F <= 0.01) return
-    const sc = Math.min(W, H) / 900
-    const sway = Math.sin(t * 0.25 + prog * 5) * 0.03 + Math.sin(prog * TAU) * 0.04
-    c.globalCompositeOperation = 'lighter'
-    for (const s of STRANDS) {
+  // The strands change slowly (sway, scroll), so they are drawn into a cached layer and refreshed
+  // only when they have moved enough; the photons are drawn on every frame.
+  const rib = document.createElement('canvas')
+  const rc = rib.getContext('2d')!
+  const GEO = STRANDS.map(() => ({ V: [0, 0] as Pt, C1: [0, 0] as Pt, C2: [0, 0] as Pt, E: [0, 0] as Pt }))
+  let ribKey = ''
+  function paintStrands(F: number, sway: number, sc: number) {
+    const dpr = c.getTransform().a || 1
+    if (rib.width !== cv.width || rib.height !== cv.height) {
+      rib.width = cv.width
+      rib.height = cv.height
+    }
+    rc.setTransform(dpr, 0, 0, dpr, 0, 0)
+    rc.clearRect(0, 0, W, H)
+    rc.globalCompositeOperation = 'lighter'
+    STRANDS.forEach((s, i) => {
       const V: Pt = [(0.9 + s.jx * 0.012) * W, 0.06 * H]
       const E: Pt = [(-0.1 + s.f * 0.3) * W, (0.6 + Math.pow(s.f, 1.3) * 0.65) * H]
       const dx = E[0] - V[0]
@@ -231,12 +236,12 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
       const py = dx / len
       const C1: Pt = [V[0] + dx * 0.32 + px * len * (s.b1 + sway), V[1] + dy * 0.32 + py * len * (s.b1 + sway)]
       const C2: Pt = [V[0] + dx * 0.72 + px * len * (s.b2 - sway * 0.6), V[1] + dy * 0.72 + py * len * (s.b2 - sway * 0.6)]
+      GEO[i] = { V, C1, C2, E }
       const pts = SS.map((u) => bez(V, C1, C2, E, u))
       // The strand: a tapered ribbon, wider toward the viewer, drawn as glow + body + core.
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = small ? 1 : 0; pass < 3; pass++) {
         const k = pass === 0 ? 2.6 : pass === 1 ? 1 : 0.34
         const al = (pass === 0 ? 0.14 : pass === 1 ? 0.5 : 0.7) * s.a * F
-        c.beginPath()
         const left: Pt[] = []
         const right: Pt[] = []
         pts.forEach((q, j) => {
@@ -249,20 +254,42 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
           left.push([q[0] - (ty / tl) * hw, q[1] + (tx / tl) * hw])
           right.push([q[0] + (ty / tl) * hw, q[1] - (tx / tl) * hw])
         })
-        c.moveTo(left[0][0], left[0][1])
-        left.forEach((q) => c.lineTo(q[0], q[1]))
-        for (let j = right.length - 1; j >= 0; j--) c.lineTo(right[j][0], right[j][1])
-        c.closePath()
-        const g = c.createLinearGradient(V[0], V[1], E[0], E[1])
+        rc.beginPath()
+        rc.moveTo(left[0][0], left[0][1])
+        left.forEach((q) => rc.lineTo(q[0], q[1]))
+        for (let j = right.length - 1; j >= 0; j--) rc.lineTo(right[j][0], right[j][1])
+        rc.closePath()
+        const g = rc.createLinearGradient(V[0], V[1], E[0], E[1])
         const col = pass === 2 ? '#d8f6ff' : s.col
         g.addColorStop(0, col + '00')
         g.addColorStop(0.3, col + Math.round(al * 0.7 * 255).toString(16).padStart(2, '0'))
         g.addColorStop(0.8, col + Math.round(al * 255).toString(16).padStart(2, '0'))
         g.addColorStop(1, col + '00')
-        c.fillStyle = g
-        c.fill()
+        rc.fillStyle = g
+        rc.fill()
       }
-      // Photons: each a wavelength, growing into bokeh as it nears the viewer.
+    })
+  }
+
+  function drawBundle(F: number, prog: number, dt: number) {
+    if (F <= 0.01) return
+    const sc = Math.min(W, H) / 900
+    const sway = Math.sin(t * 0.25 + prog * 5) * 0.03 + Math.sin(prog * TAU) * 0.04
+    // Refresh the strands when sway or brightness has moved by a visible step.
+    const key = `${W}x${H}:${Math.round(sway * 400)}:${Math.round(F * 40)}`
+    if (key !== ribKey) {
+      ribKey = key
+      paintStrands(F, sway, sc)
+    }
+    c.save()
+    c.setTransform(1, 0, 0, 1, 0, 0)
+    c.globalCompositeOperation = 'lighter'
+    c.drawImage(rib, 0, 0)
+    c.restore()
+    c.globalCompositeOperation = 'lighter'
+    // Photons: each a wavelength, growing into bokeh as it nears the viewer.
+    STRANDS.forEach((s, i) => {
+      const { V, C1, C2, E } = GEO[i]
       for (const ph of s.ph) {
         ph.u += (reduced ? 0 : 0.00016 * dt * s.sp) + vel * 0.0008 * s.sp
         ph.u = ((ph.u % 1) + 1) % 1
@@ -271,17 +298,9 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
         const r = (0.7 + 6.5 * Math.pow(u, 2.4)) * sc
         const fade = Math.min(1, u * 6) * (1 - Math.max(0, u - 0.94) * 16) * F
         if (fade <= 0) continue
-        const hr = r * 2.6 + 2
-        const hg = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], hr)
-        hg.addColorStop(0, `rgba(255,255,255,${0.95 * fade})`)
-        hg.addColorStop(0.3, ph.col + Math.round(0.6 * fade * 255).toString(16).padStart(2, '0'))
-        hg.addColorStop(1, ph.col + '00')
-        c.fillStyle = hg
-        c.beginPath()
-        c.arc(q[0], q[1], hr, 0, TAU)
-        c.fill()
+        glow(c, q[0], q[1], r * 2.6 + 2, ph.col, 0.95 * fade)
       }
-    }
+    })
     c.globalCompositeOperation = 'source-over'
   }
 
@@ -298,12 +317,22 @@ export function startFlow(cv: HTMLCanvasElement, reduced: boolean) {
     drawBundle(dive * calm, sy / max, dt)
   }
 
+  // If drawing is slow on this device, draw every second frame (30 fps) to keep the page responsive.
+  let cost = 0
+  let skip = false
   function frame(now: number) {
+    raf = requestAnimationFrame(frame)
+    if (skip && cost > 10) {
+      skip = false
+      return
+    }
+    skip = true
     const dt = last ? Math.min(50, now - last) : 16
     last = now
     t += dt / 1000
+    const s0 = performance.now()
     draw(dt)
-    raf = requestAnimationFrame(frame)
+    cost = cost * 0.9 + (performance.now() - s0) * 0.1
   }
   const onVisible = () => {
     cancelAnimationFrame(raf)

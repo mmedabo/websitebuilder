@@ -11,7 +11,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/present/` | A 9-slide deck for the meeting. Use the arrow keys, Home and End. `#n` opens slide n |
 | `/audit/` | A review of the current optikwave.com: what a visitor sees, why it matters, and how the concept handles it |
 | `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
-| `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many colours one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
+| `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many wavelengths one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
 | `/prototypes/` | Live previews of four ways to use the stories: all three in the home page, story 3 only, three more stories, and three site versions side by side |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
@@ -70,8 +70,8 @@ in a framed screen beside the headline, every 12 seconds, in every background op
 | Concept | Ideas | Story |
 | --- | --- | --- |
 | 1 · Inside the fibre | 01 + 02 + 10 | The fibre's layers, light bouncing in the core, then a dive into the core |
-| 2 · Many colours, one fibre | 03 + 04 + 08 + 05 | Combine in the MUX, carry, split in the prism, measure on the spectrum line; fringes as texture |
-| 3 · Light that carries data | 07 + 09 + 06 | 16QAM symbols, a ROADM mirror the visitor steers, and glow |
+| 2 · Many wavelengths (λ), one fibre | 03 + 04 + 08 + 05 | Combine in the MUX, carry, split in the prism, measure on the spectrum line; fringes as texture |
+| 3 · Coherent light carries data | 07 + 09 + 06 | 16QAM symbols, a ROADM mirror the visitor steers, and glow |
 
 Tabs pick a concept and stop the turn; Pause and Play control it. `?hero=1`, `2` or `3` opens one concept;
 `?hero=3d` shows the original 3D hero ("Original 3D" button; "Show the three concepts" goes back). With reduced
@@ -90,7 +90,7 @@ The technique of scroll-scrubbed product pages, with OptikWave's own content (`s
    (482.6 mm wide, 44.45 mm per unit); the slot grows from 1U to 2U to 5U through the five chassis, with their figures.
 
 4. **Copper to fibre** (MC-C101): copper in on TX, the LINK/ACT LED, light out on FX, with the site's wording.
-5. **Many colours, one fibre**: eight wavelengths bend into the MUX, travel as one, and a prism splits them again.
+5. **Many wavelengths, one fibre**: eight wavelengths bend into the MUX, travel as one, and a prism splits them again.
 6. **Fill the band**: the C-band fills with 96 × 200G (19.2 Tb/s), regroups as 48 × 400G, then 48 × 800G (38.4 Tb/s);
    brochure figures, labelled as a theoretical maximum.
 
@@ -158,7 +158,8 @@ back inside a light page. The scenes take an `ink` palette (`src/scenes/palette.
 - The capacity planner multiplies brochure figures (line rate, grid, 191.3–196.1 THz, OMD40/48/96). The page labels the result as a
   theoretical maximum.
 - Categories with no products on the current site (transceivers, switches, NMS) show their tagline and a route to sales, with no models.
-- The channel colours are a teaching device. The page says that C-band light is infrared.
+- Each wavelength (λ) is drawn in its own colour as a teaching device; the page says that C-band light is infrared.
+- Wording: "wavelength (λ)" is the term; "colour" stays only in brochure text ("colour or grey light") and the industry phrase "grey to colour".
 
 ## How it is built
 

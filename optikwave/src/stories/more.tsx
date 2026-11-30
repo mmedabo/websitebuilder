@@ -121,8 +121,8 @@ export function StoryCopper() {
   )
 }
 
-// ------------------------------------------------------------------ 5. Many colours, one fibre
-function drawColours(c: CanvasRenderingContext2D, w: number, h: number, t: number, p: number) {
+// ------------------------------------------------------------------ 5. Many wavelengths, one fibre
+function drawWavelengths(c: CanvasRenderingContext2D, w: number, h: number, t: number, p: number) {
   c.globalCompositeOperation = 'source-over'
   c.fillStyle = '#05070d'
   c.fillRect(0, 0, w, h)
@@ -157,7 +157,7 @@ function drawColours(c: CanvasRenderingContext2D, w: number, h: number, t: numbe
     c.ellipse(mx, cy, h * 0.03, h * 0.12, 0, 0, TAU)
     c.stroke()
   }
-  // One fibre: photons of every colour.
+  // One fibre: photons of every wavelength.
   if (carry > 0) {
     const end = lerp(mx, px, carry)
     c.strokeStyle = 'rgba(90,169,255,0.35)'
@@ -203,21 +203,21 @@ function drawColours(c: CanvasRenderingContext2D, w: number, h: number, t: numbe
   c.globalCompositeOperation = 'source-over'
 }
 
-export function StoryColours() {
+export function StoryWavelengths() {
   return (
     <Story
-      id="many-colours"
+      id="many-wavelengths"
       no="5"
-      title="Many colours, one fibre"
+      title="Many wavelengths, one fibre"
       height={360}
       steps={[
         { at: 0, title: 'Eight services', text: 'A transponder gives each service its own wavelength on the ITU-T G.694.1 grid.', still: 0.24 },
         { at: 0.25, title: 'Into the MUX', text: 'The OMD combines the wavelengths onto a single fibre.', still: 0.45 },
-        { at: 0.45, title: 'One fibre', text: 'Every colour travels together, each in its own slot of the spectrum.', still: 0.68 },
-        { at: 0.7, title: 'Separate and deliver', text: 'At the far end the DEMUX splits the colours apart again.', still: 1 },
+        { at: 0.45, title: 'One fibre', text: 'Every wavelength travels together, each in its own slot of the spectrum.', still: 0.68 },
+        { at: 0.7, title: 'Separate and deliver', text: 'At the far end the DEMUX splits the wavelengths apart again.', still: 1 },
       ]}
     >
-      {(p) => <ScrollCanvas p={p} draw={drawColours} label="Eight wavelengths combine onto one fibre and split again" />}
+      {(p) => <ScrollCanvas p={p} draw={drawWavelengths} label="Eight wavelengths combine onto one fibre and split again" />}
     </Story>
   )
 }

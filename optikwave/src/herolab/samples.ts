@@ -308,7 +308,7 @@ function prism(): Draw {
     c.stroke()
     c.globalCompositeOperation = 'lighter'
     glow(c, A[0], A[1], h * 0.05, '#ffffff', 0.5 + 0.5 * Math.sin(t * 3))
-    caption(c, 'One beam in, eight colours out (DEMUX, ROADM)', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
+    caption(c, 'One beam in, eight wavelengths out (DEMUX, ROADM)', w - 8, h - 10, Math.max(10, h * 0.04), 'right')
   }
 }
 
@@ -592,7 +592,7 @@ function mirror(): Draw {
     c.strokeStyle = 'rgba(210,235,255,0.6)'
     c.strokeRect(gx - 3, cy - h * 0.08, 6, h * 0.16)
     text(c, 'DROP', lerp(mx, w * 0.9, 0.5) + 8, h * 0.08, Math.max(10, h * 0.045), 'left', '#ffd60a')
-    caption(c, p.active ? 'Move the pointer up and down' : 'Point here to pick the colour to drop', 8, h - 10, Math.max(10, h * 0.04))
+    caption(c, p.active ? 'Move the pointer up and down' : 'Point here to pick the wavelength to drop', 8, h - 10, Math.max(10, h * 0.04))
   }
 }
 
@@ -651,11 +651,11 @@ export const SAMPLES: Sample[] = [
   { id: 'layers', title: 'Fibre cutaway with all its layers', line: 'Jacket, coating, cladding and core, with light in the core.', mix: true, make: fibreLayers },
   { id: 'tir', title: 'Total internal reflection', line: 'Rays bounce inside the core; a ray that is too steep escapes.', mix: false, make: tir },
   { id: 'waves', title: 'Waves that become photons', line: 'Eight wavelengths meet in the MUX and leave as pulses with trails.', mix: true, make: wavesToPhotons },
-  { id: 'prism', title: 'Prism split', line: 'One beam in, eight colours out: what the DEMUX and ROADM do.', mix: true, make: prism },
+  { id: 'prism', title: 'Prism split', line: 'One beam in, eight wavelengths out: what the DEMUX and ROADM do.', mix: true, make: prism },
   { id: 'fringes', title: 'Interference fringes', line: 'Two beams meet, add and cancel: bright and dark bands.', mix: false, make: interference },
   { id: 'flare', title: 'Glow and lens flare', line: 'Photons glow, slow down in glass and flare at the surface.', mix: true, make: flare },
   { id: 'qam', title: '16QAM constellation', line: 'How the 800G boards put 4 bits on every symbol.', mix: false, make: qam },
   { id: 'spectrum', title: 'Live spectrum line', line: 'One peak per channel across 191.3–196.1 THz.', mix: true, make: spectrum },
-  { id: 'mirror', title: 'The pointer as a ROADM mirror', line: 'Point to tilt a mirror and drop one colour.', mix: false, hint: 'Interactive', make: mirror },
+  { id: 'mirror', title: 'The pointer as a ROADM mirror', line: 'Point to tilt a mirror and drop one wavelength.', mix: false, hint: 'Interactive', make: mirror },
   { id: 'dive', title: 'Dive into the fibre', line: 'From the end face into the core, then on to the walk-through.', mix: true, make: dive },
 ]

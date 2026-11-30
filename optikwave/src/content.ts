@@ -62,7 +62,7 @@ export const journey: Stage[] = [
   {
     id: 'transponder',
     step: '02',
-    title: 'Each service gets its own colour',
+    title: 'Each service gets its own wavelength (λ)',
     what: 'A transponder or muxponder turns client signals into one coherent wavelength on the ITU-T G.694.1 DWDM grid. Several slower services can share one fast wavelength.',
     boards: [
       { name: 'T4QEH', note: '4 × 400GE → 2 × 800G 16QAM', img: 'board-t4qeh' },
@@ -75,7 +75,7 @@ export const journey: Stage[] = [
   {
     id: 'mux',
     step: '03',
-    title: 'All colours share one fibre',
+    title: 'All wavelengths share one fibre',
     what: 'A multiplexer combines the wavelengths onto a single fibre. Each channel keeps its own slot in the spectrum, 50 GHz or 100 GHz apart.',
     boards: [{ name: 'OMD40 / 48 / 96', note: '40-, 48- and 96-channel MUX / DEMUX', img: 'board-omd' }],
     stat: { value: '191.3–196.1 THz', label: 'Wavelength range' },
@@ -102,7 +102,7 @@ export const journey: Stage[] = [
   {
     id: 'roadm',
     step: '06',
-    title: 'Add or drop a colour, no conversion',
+    title: 'Add or drop a wavelength, no conversion',
     what: 'At a ROADM node, chosen wavelengths leave or join the fibre in the optical domain, while the others pass straight through.',
     boards: [
       { name: 'TWSS09 / 20', note: '9-degree / 20-degree ROADM with integrated OA, OSC and OTDR', img: 'board-roadm' },
@@ -123,7 +123,7 @@ export const journey: Stage[] = [
     id: 'receive',
     step: '08',
     title: 'Separate and deliver',
-    what: 'A pre-amplifier lifts the weakened signal, the demultiplexer splits the colours apart, and the far-end transponder hands each service back to the customer equipment.',
+    what: 'A pre-amplifier lifts the weakened signal, the demultiplexer splits the wavelengths apart, and the far-end transponder hands each service back to the customer equipment.',
     boards: [
       { name: 'OA · EDFA pre-amplifier', note: 'Terminal-site pre-amplification' },
       { name: 'OMD40 / 48 / 96', note: 'DEMUX: the same board family as the MUX' },

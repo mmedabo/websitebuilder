@@ -5,7 +5,7 @@ import './styles.css'
 import ThemeSwitch from './components/ThemeSwitch'
 import { BASE, img } from './content'
 import { useHashScroll } from './hooks'
-import { StoryBand, StoryColours, StoryCopper } from './stories/more'
+import { StoryBand, StoryWavelengths, StoryCopper } from './stories/more'
 import { StoryNode, StoryRack, StoryStrip } from './stories/parts'
 
 function Page() {
@@ -40,7 +40,7 @@ function Page() {
           <h2 className="h2">The same idea on the converters, DWDM and capacity</h2>
         </header>
         <StoryCopper />
-        <StoryColours />
+        <StoryWavelengths />
         <StoryBand />
         <p className="wrap fine story-end">
           Sketches to compare with the hero concepts. In the full site, one story could follow the hero or replace a section.

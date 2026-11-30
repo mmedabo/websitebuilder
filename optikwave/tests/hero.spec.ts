@@ -9,9 +9,9 @@ test.describe('hero concepts', () => {
     await expect(active(page)).toContainText('Fibre')
     await expect(page.locator('.hero-screen canvas')).toBeVisible()
     await page.clock.fastForward(12_500)
-    await expect(active(page)).toContainText('Colours')
+    await expect(active(page)).toContainText('Wavelengths')
     await page.clock.fastForward(12_500)
-    await expect(active(page)).toContainText('Data')
+    await expect(active(page)).toContainText('Coherent')
     await page.clock.fastForward(12_500)
     await expect(active(page)).toContainText('Fibre')
   })
@@ -19,11 +19,11 @@ test.describe('hero concepts', () => {
   test('a tab pins a concept and Pause stops the turn', async ({ page }) => {
     await page.clock.install()
     await page.goto('./')
-    await page.locator('.concept-tabs button', { hasText: 'Data' }).click()
+    await page.locator('.concept-tabs button', { hasText: 'Coherent' }).click()
     await expect(page).toHaveURL(/[?&]hero=3/)
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
     await page.clock.fastForward(30_000)
-    await expect(active(page)).toContainText('Data')
+    await expect(active(page)).toContainText('Coherent')
     await page.getByRole('button', { name: 'Play' }).click()
     await page.clock.fastForward(12_500)
     await expect(active(page)).toContainText('Fibre')
@@ -31,7 +31,7 @@ test.describe('hero concepts', () => {
 
   test('?hero=2 opens that concept', async ({ page }) => {
     await page.goto('./?hero=2')
-    await expect(active(page)).toContainText('Colours')
+    await expect(active(page)).toContainText('Wavelengths')
     await expect(page.locator('.hero')).toHaveClass(/has-concepts/)
   })
 
@@ -59,5 +59,5 @@ test.describe('hero concepts', () => {
 test('the hero ideas page shows the three concepts', async ({ page }) => {
   await page.goto('hero-lab/')
   await expect(page.locator('.concept-grid .lab-tile')).toHaveCount(3)
-  await expect(page.locator('#concept-colours')).toContainText('Ideas 03 + 04 + 08 + 05')
+  await expect(page.locator('#concept-wavelengths')).toContainText('Ideas 03 + 04 + 08 + 05')
 })

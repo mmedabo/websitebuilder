@@ -67,8 +67,8 @@ function insideTheFibre(): Draw {
   }
 }
 
-// 2 · Many colours, one fibre: combine, carry, split, measure.
-function manyColours(): Draw {
+// 2 · Many wavelengths, one fibre: combine, carry, split, measure.
+function manyWavelengths(): Draw {
   const waves = sketch('waves')
   const prism = sketch('prism')
   const spectrum = sketch('spectrum')
@@ -97,7 +97,7 @@ function manyColours(): Draw {
   }
 }
 
-// 3 · Light that carries data: bits on a symbol, a mirror that steers a colour, and glow.
+// 3 · Coherent light carries data: bits on a symbol, a mirror that steers a wavelength, and glow.
 function carriesData(): Draw {
   const qam = sketch('qam')
   const mirror = sketch('mirror')
@@ -137,6 +137,6 @@ const quiet = (make: () => Draw) => (): Draw => {
 
 export const CONCEPTS: Concept[] = [
   { id: 'fibre', no: 1, title: 'Inside the fibre', short: 'Fibre', line: 'What fibre is, and why the light stays in it.', ideas: [1, 2, 10], make: quiet(insideTheFibre) },
-  { id: 'colours', no: 2, title: 'Many colours, one fibre', short: 'Colours', line: 'Combine, carry, split and measure: DWDM end to end.', ideas: [3, 4, 8, 5], make: quiet(manyColours) },
-  { id: 'data', no: 3, title: 'Light that carries data', short: 'Data', line: 'Bits on every symbol, and a mirror that steers a colour.', ideas: [7, 9, 6], make: quiet(carriesData) },
+  { id: 'wavelengths', no: 2, title: 'Many wavelengths, one fibre', short: 'λ Wavelengths', line: 'Combine, carry, split and measure: DWDM end to end.', ideas: [3, 4, 8, 5], make: quiet(manyWavelengths) },
+  { id: 'coherent', no: 3, title: 'Coherent light carries data', short: 'Coherent', line: 'Four bits on every 16QAM symbol, and a ROADM mirror that steers a wavelength.', ideas: [7, 9, 6], make: quiet(carriesData) },
 ]

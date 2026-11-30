@@ -109,7 +109,7 @@ export default function Journey() {
           ))}
         </ol>
       </div>
-      <p className="wrap fine">The colours are a teaching device: DWDM channels sit in the infrared C-band, 191.3–196.1 THz on the UTP series.</p>
+      <p className="wrap fine">Each wavelength (λ) is drawn in its own colour. Real DWDM channels sit in the infrared C-band, 191.3–196.1 THz on the UTP series.</p>
     </section>
   )
 }

@@ -42,7 +42,7 @@ const OPTIONS = [
   {
     no: 3,
     title: 'Three more stories',
-    text: 'Copper to fibre (MC-C101), Many colours one fibre, and Fill the band (the capacity planner as a story).',
+    text: 'Copper to fibre (MC-C101), Many wavelengths one fibre, and Fill the band (the capacity planner as a story).',
     frames: [{ src: 'scroll-stories/#copper-to-fibre', label: 'Stories 4 to 6' }],
     open: 'scroll-stories/#more-stories',
   },

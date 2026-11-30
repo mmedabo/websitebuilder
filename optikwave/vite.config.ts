@@ -20,6 +20,7 @@ export default defineConfig({
         herolab: `${__dirname}/hero-lab/index.html`,
         stories: `${__dirname}/scroll-stories/index.html`,
         prototypes: `${__dirname}/prototypes/index.html`,
+        v2: `${__dirname}/v2/index.html`,
       },
     },
   },

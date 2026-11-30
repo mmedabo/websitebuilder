@@ -16,6 +16,7 @@ test.describe('pages load', () => {
     ['hero-lab/', 'Ten ideas for the hero, side by side'],
     ['scroll-stories/', 'Scroll, and the hardware tells its own story'],
     ['prototypes/', 'Four ways to use the scroll stories'],
+    ['v2/', 'Global optical networking vendor'],
   ]) {
     test(`${path} renders without errors`, async ({ page }) => {
       const errors = watchErrors(page)

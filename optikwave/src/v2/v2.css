@@ -1,0 +1,438 @@
+/* Design 2 ----------------------------------------------------------------
+   Everything here is scoped to [data-design='2'], set in v2/index.html, so Design 1 is unchanged.
+   One fixed canvas carries the background; sections are transparent and their panels are glass. */
+:root[data-design='2'] {
+  color-scheme: dark;
+  --bg: #01050a;
+  --bg-2: transparent;
+  --panel: rgb(4 16 28 / 0.58);
+  --panel-2: rgb(8 30 52 / 0.7);
+  --line: rgb(0 180 255 / 0.18);
+  --line-2: rgb(0 180 255 / 0.34);
+  --text: #e8f6ff;
+  --muted: #8fb4cc;
+  --accent: #00b4ff;
+  --accent-2: #5ee0ff;
+  --accent-hover: #8cecff;
+  --on-accent: #00121f;
+  --cyan: #5ee0ff;
+  --blue2: #0a84ff;
+  --glass: rgb(4 16 28 / 0.58);
+  --r: 18px;
+  --scrim: 1 5 10;
+}
+[data-design='2'] body {
+  background: var(--bg);
+}
+#flow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+[data-design='2'] main,
+[data-design='2'] .footer {
+  position: relative;
+  z-index: 3;
+}
+[data-design='2'] .backdrop {
+  display: none;
+}
+
+/* Type: monospaced, tight headings; uppercase eyebrows with a light lead-in line. */
+[data-design='2'] :is(h1, h2, h3, .h2, .h3) {
+  font-family: var(--f-mono);
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+[data-design='2'] .h2 {
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  max-width: 26ch;
+}
+[data-design='2'] .eyebrow,
+[data-design='2'] .v2-eyebrow {
+  font: 500 var(--fs-12) / 1.4 var(--f-mono);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border-top: 0;
+  padding-top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+  margin-bottom: var(--s16);
+}
+[data-design='2'] .eyebrow::before,
+[data-design='2'] .v2-eyebrow::before,
+[data-design='2'] main > section:not(.hero) .eyebrow::before {
+  content: '';
+  counter-increment: none;
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+
+/* Sections: transparent, so the travelling background shows. Panels are glass. */
+[data-design='2'] .section,
+[data-design='2'] .journey,
+[data-design='2'] .platform,
+[data-design='2'] .planner,
+[data-design='2'] .converters,
+[data-design='2'] .partners {
+  background: transparent;
+}
+[data-design='2'] :is(.sol, .mc, .board, .adv li, .benefits li, .looking, .planner-out, .contact-card, .lines li, .demo, .v2-glass, .features li) {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.02) inset,
+    0 30px 80px rgb(0 0 0 / 0.45);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+[data-design='2'] :is(.sol, .mc, .board, .adv li, .benefits li, .v2-glass):hover {
+  border-color: rgb(0 180 255 / 0.55);
+  box-shadow:
+    0 0 36px rgb(0 180 255 / 0.2),
+    0 30px 80px rgb(0 0 0 / 0.5);
+}
+[data-design='2'] .features {
+  background: transparent;
+  border: 0;
+  gap: var(--s12);
+}
+[data-design='2'] :is(.journey-stage, .story-stage) {
+  border-radius: var(--r);
+  border-color: var(--line-2);
+  box-shadow: 0 0 40px rgb(0 180 255 / 0.12);
+}
+[data-design='2'] .plate,
+[data-design='2'] .card-plate {
+  border-radius: 12px 12px 0 0;
+}
+[data-design='2'] .sheet-cards a {
+  background: var(--glass);
+}
+
+/* Buttons: pills with a soft glow. */
+[data-design='2'] :is(.btn, .v2-btn) {
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(90deg, rgb(0 180 255 / 0.22), rgb(10 132 255 / 0.08));
+  color: var(--text);
+  font: 600 var(--fs-13) / 1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  box-shadow:
+    0 0 24px rgb(0 180 255 / 0.25),
+    inset 0 0 18px rgb(0 180 255 / 0.1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+[data-design='2'] :is(.btn, .v2-btn):hover {
+  color: var(--text);
+  box-shadow:
+    0 0 40px rgb(0 180 255 / 0.55),
+    inset 0 0 22px rgb(0 180 255 / 0.25);
+  transform: translateY(-1px);
+}
+[data-design='2'] :is(.btn:not(.btn-ghost), .v2-btn.is-solid) {
+  background: linear-gradient(90deg, #00b4ff, #0a84ff);
+  color: #00121f;
+  border-color: transparent;
+}
+[data-design='2'] .btn-small {
+  padding: 8px 16px;
+  font-size: var(--fs-12);
+}
+
+/* Header */
+.v2-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--s24);
+  padding: 14px clamp(18px, 4vw, 56px);
+  background: linear-gradient(180deg, rgb(1 5 10 / 0.92), rgb(1 5 10 / 0));
+  backdrop-filter: blur(6px);
+}
+.v2-nav {
+  display: flex;
+  gap: var(--s4);
+  margin-left: auto;
+}
+.v2-nav a {
+  padding: 10px 12px;
+  font: 500 var(--fs-12) var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+.v2-nav a:hover {
+  color: var(--cyan);
+}
+.v2-end {
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+}
+@media (max-width: 900px) {
+  .v2-head .nav-toggle {
+    display: block;
+  }
+  .v2-end {
+    margin-left: auto;
+  }
+  .v2-end .v2-btn {
+    display: none;
+  }
+  .v2-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgb(1 5 10 / 0.97);
+    padding: var(--s8) var(--s16) var(--s16);
+  }
+  .v2-nav.is-open {
+    display: flex;
+  }
+}
+
+/* Hero */
+.v2-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + var(--s40)) 0 var(--s56);
+}
+.v2-hero::before {
+  /* Shade the left so the copy reads over the globe. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(1 5 10 / 0.93) 0, rgb(1 5 10 / 0.6) 34%, transparent 66%);
+}
+.v2-hero h1 {
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.15rem);
+  line-height: 1.12;
+  max-width: 22ch;
+  margin-bottom: var(--s20);
+}
+.v2-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--cyan), var(--blue2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.v2-lead {
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  max-width: 54ch;
+}
+.v2-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s16);
+  margin-top: var(--s32);
+}
+.v2-hint {
+  margin-top: var(--s48);
+  font: 500 var(--fs-12) var(--f-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.v2-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin-top: var(--s12);
+  background: linear-gradient(var(--cyan), transparent);
+  animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint {
+  50% {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+
+/* Promise */
+.v2-promise .lead + .lead {
+  margin-top: var(--s12);
+}
+.v2-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s16);
+  margin-top: var(--s40);
+}
+.v2-proof li {
+  padding: var(--s24);
+  display: grid;
+  gap: var(--s8);
+}
+.v2-proof strong {
+  font: 600 var(--fs-stat) / 1.1 var(--f-mono);
+  color: var(--cyan);
+}
+.v2-proof span {
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+@media (max-width: 800px) {
+  .v2-proof {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress rail */
+.rail {
+  position: fixed;
+  left: clamp(14px, 2.2vw, 34px);
+  top: 14vh;
+  bottom: 14vh;
+  width: 2px;
+  z-index: 15;
+  background: rgb(0 180 255 / 0.12);
+  border-radius: 2px;
+}
+.rail-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  background: linear-gradient(180deg, var(--cyan), var(--blue2));
+  box-shadow:
+    0 0 14px var(--accent),
+    0 0 30px rgb(0 180 255 / 0.6);
+}
+.rail-head {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 12px 3px var(--cyan),
+    0 0 40px 10px rgb(0 180 255 / 0.7);
+}
+.rail-node {
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid rgb(0 180 255 / 0.5);
+  transition: all 0.3s;
+}
+.rail-node.is-on {
+  background: var(--cyan);
+  border-color: #fff;
+  box-shadow: 0 0 14px var(--cyan);
+}
+.rail-node span {
+  position: absolute;
+  left: 18px;
+  top: -5px;
+  font: 500 10px var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.3s;
+}
+.rail-node.is-on span,
+.rail-node:hover span,
+.rail-node:focus-visible span {
+  opacity: 1;
+  transform: none;
+  color: var(--cyan);
+}
+
+/* Room for the rail beside the content. */
+@media (min-width: 901px) {
+  [data-design='2'] .wrap {
+    width: min(1200px, 100% - 140px);
+  }
+}
+@media (max-width: 900px) {
+  .rail {
+    left: 6px;
+  }
+  .rail-node span {
+    display: none;
+  }
+  [data-design='2'] .wrap {
+    width: min(1200px, 100% - 44px);
+    margin-left: 28px;
+  }
+}
+
+/* Design 1 / Design 2 switch */
+.design-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(1 5 10 / 0.85);
+  backdrop-filter: blur(8px);
+}
+.design-switch a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: 600 var(--fs-12) var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+.design-switch a[aria-current='page'] {
+  background: var(--cyan);
+  color: #00121f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-hint::after {
+    animation: none;
+  }
+}
+
+/* A dark halo keeps text readable over the bright strands. */
+[data-design='2'] main :is(h2, h3, .h2, .h3, .lead, .eyebrow, .step p, .fine, .muted, .limit) {
+  text-shadow:
+    0 0 10px rgb(1 5 10 / 0.95),
+    0 0 24px rgb(1 5 10 / 0.9);
+}

@@ -80,6 +80,8 @@ export function Footer() {
             <br />
             <a href={`${BASE}prototypes/`}>Prototypes</a>
             <br />
+            <a href={`${BASE}v2/`}>Design 2</a>
+            <br />
             <a href={`${BASE}audit/`}>Review of the current site</a>
           </p>
         </div>

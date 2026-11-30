@@ -1,0 +1,222 @@
+import { StrictMode, useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './fonts'
+import './styles.css'
+import './v2/v2.css'
+import { BASE, company, img, notABroker, proofPoints } from './content'
+import { useHashScroll, useReducedMotion, useRevealAll } from './hooks'
+import { Contact, Insights, Partners, Solutions, Why } from './sections/Company'
+import { Footer } from './sections/Chrome'
+import Journey from './sections/Journey'
+import Planner from './sections/Planner'
+import { Boards, Converters, Platform } from './sections/Platform'
+import { startFlow } from './v2/flow'
+
+// Design 2: the same content and visuals as Design 1, in a different frame: one fixed
+// background that travels from a globe into a fibre bundle as you scroll, a progress rail,
+// glass panels and a glowing type style. Dark only.
+
+const NAV = [
+  ['journey', 'How it works'],
+  ['platform', 'UTP series'],
+  ['planner', 'Capacity'],
+  ['solutions', 'Solutions'],
+  ['contact', 'Contact'],
+] as const
+
+// Section labels on the rail.
+const RAIL: [string, string][] = [
+  ['top', 'Light'],
+  ['promise', 'Promise'],
+  ['journey', 'Journey'],
+  ['platform', 'UTP'],
+  ['boards', 'Boards'],
+  ['planner', 'Capacity'],
+  ['converters', 'Converters'],
+  ['solutions', 'Solutions'],
+  ['why', 'Why'],
+  ['partners', 'Partners'],
+  ['insights', 'News'],
+  ['contact', 'Connect'],
+]
+
+function Flow() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  const reduced = useReducedMotion()
+  useEffect(() => startFlow(ref.current!, reduced), [reduced])
+  return <canvas ref={ref} id="flow" aria-hidden="true" />
+}
+
+// The progress rail: a glowing line that fills as you scroll, one node per section.
+function Rail() {
+  const [prog, setProg] = useState(0)
+  const [marks, setMarks] = useState<{ id: string; label: string; at: number }[]>([])
+  useEffect(() => {
+    let raf = 0
+    const place = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight)
+      setMarks(
+        RAIL.flatMap(([id, label]) => {
+          const el = document.getElementById(id)
+          if (!el) return []
+          const top = el.getBoundingClientRect().top + scrollY
+          return [{ id, label, at: Math.min(1, Math.max(0, (top + el.offsetHeight * 0.3 - innerHeight * 0.4) / max)) }]
+        }),
+      )
+    }
+    const read = () => {
+      raf = 0
+      setProg(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))
+    }
+    const on = () => void (raf ||= requestAnimationFrame(read))
+    place()
+    read()
+    const t = setTimeout(place, 800)
+    addEventListener('scroll', on, { passive: true })
+    addEventListener('resize', place)
+    addEventListener('load', place)
+    return () => {
+      clearTimeout(t)
+      removeEventListener('scroll', on)
+      removeEventListener('resize', place)
+      removeEventListener('load', place)
+    }
+  }, [])
+  const active = marks.reduce((a, m, i) => (m.at <= prog + 0.02 ? i : a), 0)
+  return (
+    <nav className="rail" aria-label="Sections">
+      <i className="rail-fill" style={{ height: `${prog * 100}%` }} />
+      <i className="rail-head" style={{ top: `${prog * 100}%` }} />
+      {marks.map((m, i) => (
+        <a key={m.id} href={`#${m.id}`} aria-label={m.label} className={i === active ? 'rail-node is-on' : 'rail-node'} style={{ top: `${m.at * 100}%` }} aria-current={i === active ? 'true' : undefined}>
+          <span>{m.label}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+function Header() {
+  const [open, setOpen] = useState(false)
+  return (
+    <header className="v2-head">
+      <a className="brand" href={`${BASE}v2/`}>
+        <img src={img('logo-mark')} alt="" width="30" height="30" />
+        <img className="brand-word" src={img('logo-word')} alt="OptikWave" width="112" height="15" />
+      </a>
+      <nav id="v2-nav" className={open ? 'v2-nav is-open' : 'v2-nav'} aria-label="Main">
+        {NAV.map(([id, text]) => (
+          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+            {text}
+          </a>
+        ))}
+        <a href={`${BASE}datasheet/`}>Datasheets</a>
+      </nav>
+      <div className="v2-end">
+        <a className="v2-btn" href="#contact">
+          Talk to sales
+        </a>
+        <button className="nav-toggle" aria-expanded={open} aria-controls="v2-nav" onClick={() => setOpen(!open)}>
+          <span className="sr-only">Menu</span>
+          <span aria-hidden="true" className="burger" />
+        </button>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  const [a, b, c] = company.headline
+  return (
+    <section id="top" className="v2-hero">
+      <div className="wrap">
+        <p className="v2-eyebrow">Powering global connectivity with light</p>
+        <h1>
+          {a} <em>{b}</em> {c}
+        </h1>
+        <p className="v2-lead">{company.lead}</p>
+        <p className="v2-cta">
+          <a className="v2-btn is-solid" href="#journey">
+            Follow the light
+          </a>
+          <a className="v2-btn" href={`${BASE}datasheet/`}>
+            Datasheets
+          </a>
+        </p>
+        <p className="v2-hint" aria-hidden="true">
+          Scroll to travel the fibre
+        </p>
+      </div>
+    </section>
+  )
+}
+
+// "Not a parts broker": the site's own promise, with the three proof points.
+function Promise() {
+  return (
+    <section id="promise" className="section v2-promise">
+      <div className="wrap">
+        <p className="eyebrow">Our promise</p>
+        <h2 className="h2">Not a parts broker</h2>
+        <p className="lead">{notABroker[0]}</p>
+        <p className="lead">{notABroker[1]}</p>
+        <ul className="v2-proof">
+          {proofPoints.map((p) => (
+            <li key={p.value} className="v2-glass reveal">
+              <strong>{p.value}</strong>
+              <span>{p.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function DesignSwitch() {
+  return (
+    <nav className="design-switch" aria-label="Design">
+      <a href={BASE}>Design 1</a>
+      <a href={`${BASE}v2/`} aria-current="page">
+        Design 2
+      </a>
+    </nav>
+  )
+}
+
+function App() {
+  useRevealAll()
+  useHashScroll()
+  return (
+    <>
+      <Flow />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <Rail />
+      <main id="main">
+        <Hero />
+        <Promise />
+        <Journey />
+        <Platform />
+        <Boards />
+        <Planner />
+        <Converters />
+        <Solutions />
+        <Why />
+        <Partners />
+        <Insights />
+        <Contact />
+      </main>
+      <Footer />
+      <DesignSwitch />
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

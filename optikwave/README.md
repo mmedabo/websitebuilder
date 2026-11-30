@@ -13,6 +13,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/hero-lab/` | Ten live sketches of hero ideas (fibre layers, total internal reflection, waves to photons, prism, fringes, flare, 16QAM, spectrum, ROADM mirror, dive into the fibre). "View large" opens one full screen |
 | `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many wavelengths one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
 | `/prototypes/` | Live previews of four ways to use the stories: all three in the home page, story 3 only, three more stories, and three site versions side by side |
+| `/v2/` | **Design 2**: the same content and visuals in a different frame: a fixed background that travels from a globe into a fibre bundle, a progress rail, glass panels. Dark only |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
@@ -77,6 +78,22 @@ Tabs pick a concept and stop the turn; Pause and Play control it. `?hero=1`, `2`
 `?hero=3d` shows the original 3D hero ("Original 3D" button; "Show the three concepts" goes back). With reduced
 motion the concepts do not turn and each shows a still frame. The hero ideas page shows the three concepts above
 the ten tiles.
+
+## Design 2
+
+A second design for the customer to compare, at `/v2/` (`v2/index.html`, `src/v2.tsx`, `src/v2/`). The idea for the
+background and flow comes from a friend's version of the site; the code, the globe and all content are ours.
+
+- **Background** (`src/v2/flow.ts`): one fixed canvas. Behind the hero, a dotted Earth drawn in code (no photos),
+  with network arcs from Singapore and light travelling on them. Scrolling past the hero "dives" in: the globe grows
+  and fades, and a bundle of thirty fibre strands flows across the page with photons (one per wavelength colour)
+  travelling toward the viewer; scroll speed pushes them. After the first screen the bundle calms behind the content.
+- **Flow**: a progress rail on the left with one node per section; uppercase monospaced labels; glass panels;
+  glowing pill buttons; a dark halo behind text over the strands.
+- **Content**: the same sections as Design 1 (the 3D walk-through, the rack story, boards, planner, converters,
+  solutions, why, partners, insights, contact), plus "Not a parts broker" with the three proof points.
+- Styles are scoped to `[data-design='2']`, so Design 1 is unchanged. Design 2 ignores the background switch and is
+  dark only. A "Design 1 / Design 2" switch on Design 2 and a footer link on Design 1 connect the two.
 
 ## Scroll stories
 

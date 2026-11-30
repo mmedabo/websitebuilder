@@ -627,7 +627,7 @@ export const checksOf = (s: Sheet) => [
   ...s.groups.flatMap((g) => g.specs.filter((x) => x.check).map((x) => ({ where: x.label, text: x.check! }))),
   ...(s.tables ?? []).filter((t) => t.check).map((t) => ({ where: t.title, text: t.check! })),
 ]
-const flat = (v: string | string[]) => (Array.isArray(v) ? v.join(' · ') : v)
+const flat = (v: string | string[]) => (Array.isArray(v) ? v.join(' · ').replace(/: · /g, ': ') : v)
 
 // Every line of every sheet, for the spec search.
 export function searchIndex() {

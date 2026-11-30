@@ -87,14 +87,30 @@ test.describe('datasheet library', () => {
     await expect(page.locator('.fit-list li')).toHaveCount(5)
   })
 
-  test('compare marks the rows that differ', async ({ page }) => {
+  test('Differences only hides the shared rows', async ({ page }) => {
     const table = page.locator('table.compare')
-    await expect(table.locator('thead a')).toHaveText(['UTP1800-2U', 'UTP1200-5U'])
-    await page.locator('.filter button', { hasText: 'UTP1800-1U' }).click()
-    await expect(table.locator('thead a')).toHaveCount(3)
+    await expect(table.locator('thead a')).toHaveText(['UTP1800-1U', 'UTP1800-2U'])
+    const before = await table.locator('tbody tr').count()
     await page.locator('label.check input').check()
     await expect(table.locator('tr.is-same')).toHaveCount(0)
-    await expect(table.locator('tbody tr', { hasText: 'Cooling' })).toBeVisible()
+    await expect.poll(() => table.locator('tbody tr').count()).toBeLessThan(before)
+    // Same cooling in both UTP1800 chassis: hidden. Different weight: shown.
+    await expect(table.locator('tbody tr', { hasText: 'Cooling' })).toHaveCount(0)
+    await expect(table.locator('tbody tr', { hasText: 'Weight' })).toBeVisible()
+    await expect(page.locator('.lib-count', { hasText: 'shared rows hidden' })).toBeVisible()
+  })
+
+  test('values that only differ in wording count as the same', async ({ page }) => {
+    // "8" (UTP1800-2U) and "8 Slots" (UTP1200-2U) mean the same.
+    await page.locator('.filter button', { hasText: 'UTP1800-1U' }).click()
+    await page.locator('.filter button', { hasText: 'UTP1200-2U' }).click()
+    await expect(page.locator('table.compare tbody tr', { hasText: 'Number of slots' })).toHaveClass(/is-same/)
+  })
+
+  test('the status line says when every row differs', async ({ page }) => {
+    await page.locator('.filter button', { hasText: 'UTP1800-1U' }).click()
+    await page.locator('.filter button', { hasText: 'UTP1200-5U' }).click()
+    await expect(page.locator('.lib-count', { hasText: 'nothing to hide' })).toBeVisible()
   })
 
   test('search finds specs across sheets, whatever the dash', async ({ page }) => {

@@ -106,14 +106,21 @@ function Finder() {
   )
 }
 
+// Values are shown as the brochure writes them, but compared on meaning:
+// case, spacing, dash style and a trailing "Slots" do not make two values different.
+const sameValue = (v: string) => norm(v).replace(/\s*slots?$/, '').replace(/\s+/g, ' ').trim()
+
 function Compare() {
-  const [pick, setPick] = useState<string[]>(['utp1800-2u', 'utp1200-5u'])
+  // Start with two chassis that share some rows, so "Differences only" has something to hide.
+  const [pick, setPick] = useState<string[]>(['utp1800-1u', 'utp1800-2u'])
   const [diffOnly, setDiffOnly] = useState(false)
   const cols = chassis.filter((c) => pick.includes(c.id))
-  const rows = COMPARE_ROWS.map(([label, get]) => {
+  const all = COMPARE_ROWS.map(([label, get]) => {
     const vals = cols.map(get)
-    return { label, vals, same: vals.every((v) => v === vals[0]) }
-  }).filter((r) => !diffOnly || !r.same)
+    return { label, vals, same: vals.every((v) => sameValue(v) === sameValue(vals[0])) }
+  })
+  const differ = all.filter((r) => !r.same).length
+  const rows = all.filter((r) => !diffOnly || !r.same)
   const toggle = (id: string) => setPick(pick.includes(id) ? pick.filter((x) => x !== id) : [...pick, id])
   return (
     <section className="lib-block" aria-labelledby="compare-h">
@@ -130,6 +137,13 @@ function Compare() {
           <input type="checkbox" checked={diffOnly} onChange={(e) => setDiffOnly(e.target.checked)} /> Differences only
         </label>
       </div>
+      <p className="lib-count" aria-live="polite">
+        {cols.length < 2
+          ? ''
+          : differ === all.length
+            ? `All ${all.length} rows differ for these chassis, so "Differences only" has nothing to hide.`
+            : `${differ} of ${all.length} rows differ${diffOnly ? `; ${all.length - differ} shared rows hidden` : ''}.`}
+      </p>
       {cols.length < 2 ? (
         <p className="lib-count">Pick two or more chassis.</p>
       ) : (

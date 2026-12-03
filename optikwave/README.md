@@ -14,6 +14,7 @@ It is not the official OptikWave website. Every page has `noindex`.
 | `/scroll-stories/` | Six scroll-driven stories: Build the node, Strip the fibre, Five chassis, Copper to fibre, Many wavelengths one fibre, Fill the band. The scene is pinned and the scroll plays it, forwards and backwards |
 | `/prototypes/` | Live previews of four ways to use the stories: all three in the home page, story 3 only, three more stories, and three site versions side by side |
 | `/v2/` | **Design 2**: the same content and visuals in a different frame: a fixed background that travels from a globe into a fibre bundle, a progress rail, glass panels. Dark or light; photo or drawn globe |
+| `/photon-flow/` | **Sample**: one DWDM link drawing that zooms to each stage as you scroll, with photon lines from each board in the card to its place in the link |
 | `/datasheet/` | The datasheet library: every datasheet, a chassis finder, a side-by-side compare and a search across every spec |
 | `/datasheet/<id>/` | One web datasheet per product (5 chassis, the service boards, 4 media converters). "Save as PDF" prints a short A4 datasheet |
 
@@ -112,6 +113,27 @@ background and flow comes from a friend's version of the site; the code, the glo
 - **Content**: the same sections as Design 1 (the 3D walk-through, the rack story, boards, planner, converters,
   solutions, why, partners, insights, contact), plus "Not a parts broker" with the three proof points.
 - Styles are scoped to `[data-design='2']`, so Design 1 is unchanged. Design 2 ignores the Design 1 background switch.
+
+## Photon flow sample
+
+A sample for a later merge into Design 1 or Design 2, at `/photon-flow/` (`photon-flow/index.html`, `src/photon-flow.tsx`,
+`src/photon-flow.css`). The techniques come from a study of hosted.ai (`../reference/hosted-ai/NOTES.md`). No code or
+assets are copied.
+
+- **Drawing**: one SVG of a DWDM link: client, transponders (T4QEH, T4QH, T2DH, M20DH), MUX, EDFA booster, OLP,
+  OTDR, line amplifier, RA, ROADM with TFF add/drop, OCM with NMS, pre-amplifier, DEMUX, transponders, client.
+  Photons are dashed strokes that move along each wavelength path. A mask fades them along the fibre; each amplifier
+  restores them.
+- **Zoom**: the drawing is sticky. Each card has a target view box. Scroll position moves the view box between
+  cards and rests while a card is in the middle of the screen.
+- **Focus**: the parts of the active stage are bright, the rest is dim.
+- **Photon lines**: one full-screen canvas draws a curve from each board in the active card to its part in the
+  drawing, with particles in the channel colours. Point at a board to light up its line. On phones the drawing is on
+  top and the lines start at the top of the card.
+- **Data**: the cards use the wavelength journey (`journey` in `src/content.ts`). Nothing new is claimed.
+- Reduced motion: no moving photons; the view box jumps to the active stage. The loop runs only while the flow is on
+  screen; device pixel ratio is capped at 2.
+- Linked from `/prototypes/`. Design 1 and Design 2 are not changed.
 
 ## Scroll stories
 

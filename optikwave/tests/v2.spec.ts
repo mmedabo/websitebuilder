@@ -56,6 +56,8 @@ test.describe('Design 2', () => {
 
   test('the datasheets link back to the design the visitor came from', async ({ page }) => {
     await page.goto('v2/')
+    // The page saves where the visitor came from in an effect, which can run after the load event.
+    await expect.poll(() => page.evaluate(() => sessionStorage.getItem('ow-home'))).toContain('v2/')
     await page.goto('datasheet/utp1800-2u/')
     await page.evaluate(() => scrollTo({ top: innerHeight * 3, behavior: 'instant' }))
     const home = page.locator('.ds-bar').getByRole('link', { name: 'Home', exact: true })

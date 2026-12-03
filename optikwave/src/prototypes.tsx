@@ -69,6 +69,7 @@ function Page() {
         </a>
         <nav aria-label="Concept pages">
           <a href={`${BASE}scroll-stories/`}>Scroll stories</a>
+          <a href={`${BASE}photon-flow/`}>Photon flow</a>
           <span className="concept-tag">Concept</span>
         </nav>
       </header>

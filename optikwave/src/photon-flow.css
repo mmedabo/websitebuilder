@@ -1,0 +1,251 @@
+/* Photon flow sample: a sticky, zooming link drawing beside scrolling product cards. */
+.pf-page {
+  --bar-h: 57px;
+}
+.pf-intro {
+  padding: var(--s48) 0 var(--s24);
+  max-width: 760px;
+}
+
+.pf-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s32);
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.pf-stage {
+  position: sticky;
+  top: var(--bar-h);
+  height: calc(100svh - var(--bar-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pf-stage svg {
+  width: 100%;
+  height: 78%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(120% 90% at 50% 40%, #0b1730, var(--bg));
+}
+.pf-now {
+  margin: var(--s12) 0 0;
+  font: 600 var(--fs-18) / 1.3 var(--f-display);
+}
+.pf-now span {
+  font-family: var(--f-mono);
+  color: var(--sm);
+  margin-right: var(--s8);
+}
+.pf-note {
+  margin: var(--s4) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-13);
+}
+
+/* Drawing parts. Focus mode: the active stage is bright, the rest is dim. */
+.pf-stage text {
+  fill: var(--text);
+  font: 600 11px var(--f-mono);
+  text-anchor: middle;
+}
+.pf-stage .pf-small {
+  fill: var(--muted);
+  font-weight: 400;
+  font-size: 10px;
+}
+.pf-sites text {
+  fill: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pf-part {
+  opacity: 0.32;
+  transition: opacity 0.4s var(--ease);
+}
+.pf-part.is-on {
+  opacity: 1;
+}
+.pf-part :is(rect, polygon, ellipse) {
+  fill: rgb(17 29 52 / 0.92);
+  stroke: var(--line-2);
+  stroke-width: 1.2;
+  transition: stroke 0.3s, fill 0.3s;
+}
+.pf-part ellipse {
+  fill: none;
+}
+.pf-part .pf-glass {
+  fill: rgb(17 29 52 / 0.35);
+}
+[data-active]:not([data-active='overview'], [data-active='end']) .pf-part.is-on :is(rect, polygon, ellipse) {
+  stroke: var(--accent-2);
+}
+.pf-part.is-hot :is(rect, polygon, ellipse) {
+  stroke: var(--sm);
+  stroke-width: 2;
+}
+.pf-tap {
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+.pf-standby {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 5 5;
+}
+.pf-base path {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.pf-photons path {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 14;
+  animation: pf-move 2.4s linear infinite;
+}
+@keyframes pf-move {
+  to {
+    stroke-dashoffset: -280;
+  }
+}
+
+/* Cards */
+.pf-cards {
+  list-style: none;
+  margin: 0;
+  padding: 30vh 0 40vh;
+  display: grid;
+  gap: 38vh;
+}
+.pf-card {
+  padding: var(--s24);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(12 21 39 / 0.8);
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+/* The active card is marked by its border, not by fading the others: faded text fails contrast. */
+.pf-card.is-on {
+  border-color: rgb(125 211 252 / 0.55);
+  box-shadow: 0 0 0 1px rgb(125 211 252 / 0.15), 0 20px 60px -30px rgb(90 169 255 / 0.5);
+}
+.pf-card h2 {
+  margin: 0 0 var(--s8);
+  font: 600 var(--fs-h3) / 1.25 var(--f-display);
+}
+.pf-card > p {
+  margin: 0 0 var(--s12);
+  color: var(--muted);
+}
+.pf-step {
+  font-family: var(--f-mono);
+  color: var(--sm) !important;
+  margin-bottom: var(--s4) !important;
+}
+.pf-boards {
+  list-style: none;
+  margin: var(--s16) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s8);
+}
+.pf-boards li {
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+  padding: var(--s8) var(--s12);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgb(var(--scrim) / 0.6);
+  font-size: var(--fs-14);
+  color: var(--muted);
+  transition: border-color 0.2s;
+}
+.pf-boards li:hover {
+  border-color: var(--sm);
+}
+.pf-boards img {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--plate);
+  border-radius: 4px;
+  padding: 2px;
+}
+.pf-boards strong {
+  display: block;
+  color: var(--text);
+  font-family: var(--f-mono);
+  font-weight: 600;
+}
+.pf-stat {
+  margin-top: var(--s16) !important;
+  font-size: var(--fs-14);
+}
+.pf-stat strong {
+  display: block;
+  color: var(--text);
+  font: 600 var(--fs-stat) / 1.2 var(--f-display);
+}
+.pf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s8);
+}
+
+/* The photon lines are drawn over the whole screen, above the cards and the drawing. */
+.pf-lines {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Phones and narrow windows: the drawing on top, the cards scroll below it. */
+@media (max-width: 899px) {
+  .pf-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 16px;
+  }
+  .pf-stage {
+    z-index: 20;
+    height: 44svh;
+    background: var(--bg);
+    padding-bottom: var(--s8);
+  }
+  .pf-stage svg {
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+  }
+  .pf-now {
+    font-size: var(--fs-15);
+    margin-top: var(--s8);
+  }
+  .pf-note {
+    display: none;
+  }
+  .pf-cards {
+    padding: 10vh 0 30vh;
+    gap: 30vh;
+  }
+  .pf-boards img {
+    width: 56px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-photons path {
+    animation: none;
+  }
+}
